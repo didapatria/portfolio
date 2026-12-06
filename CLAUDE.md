@@ -18,7 +18,9 @@ Next.js 16 · App Router · React 19 · Tailwind v4 · Framer Motion · TypeScri
 
 ## Architecture
 
-Hybrid: SPA scroll for `/` (Home · About · Projects), dedicated route `/mrt` (case study). v3.0.0.
+Hybrid: SPA scroll for `/` (Home · About · Projects), dedicated routes `/mrt` (case study) and `/projects/mrt3d-sim` (personal project). v3.0.0.
+
+**SEO** — domain and identity live only in `src/lib/site.ts`; MRT3D Sim facts live only in `src/data/mrt3dSim.ts` (card, page, metadata, JSON-LD, `/llms.txt`). Page-level `openGraph` replaces the root one, so spread `BASE_OPEN_GRAPH`. JSON-LD via `JsonLd` in server components only. Details: README → SEO & structured data.
 
 **Token system** — `src/styles/tokens.css` is the only source of truth for color, type, spacing, and motion. **No hex values in components** — always use `var(--*)`. Tokens imported in `globals.css` and available everywhere. Light mode via `@media (prefers-color-scheme: light)` overrides in the same file.
 

@@ -3,28 +3,31 @@
 Refined Minimal Dark portfolio — hybrid SPA + dedicated `/mrt` case study route, Geist, zinc palette, dark/light toggle.
 
 <p>
-  <a href="https://portfolio-didapatrias-projects.vercel.app">
-    <img src="https://img.shields.io/badge/Live-portfolio--didapatrias--projects.vercel.app-0a1322?logo=vercel&logoColor=white" alt="Live" />
+  <a href="https://didapatria.vercel.app">
+    <img src="https://img.shields.io/badge/Live-didapatria.vercel.app-0a1322?logo=vercel&logoColor=white" alt="Live" />
   </a>
   <img src="https://img.shields.io/badge/version-3.0.0-1d6fe8" />
   <img src="https://img.shields.io/badge/Next.js-16-black?logo=next.js&logoColor=white" />
   <img src="https://img.shields.io/badge/Tailwind-v4-06B6D4?logo=tailwindcss&logoColor=white" />
 </p>
 
-**Live:** https://portfolio-didapatrias-projects.vercel.app
+**Live:** https://didapatria.vercel.app
 
 **MRT Project:** https://mrt-station-dashboard.vercel.app
 
 ## Routes
 
-Hybrid — landing scrolls between anchor sections, MRT case study lives on its own route.
+Hybrid — landing scrolls between anchor sections; case studies and project pages live on their own routes.
 
 | Route | Content |
 |---|---|
 | `/#home` | Hero — name 80px, bio, CTAs, "Featured Work" MRT card + 3 stat tiles |
 | `/#about` | Timeline (work + edu), ranked top-6 skill bars, cert accordion |
-| `/#projects` | MRT featured full-width + Ruas / Alturian two-up |
+| `/#projects` | MRT featured + MRT3D Sim + SIRAM full-width, Ruas / Alturian two-up |
 | `/mrt` | Case study — 6 sections, arch diagram, 3 challenges |
+| `/projects/mrt3d-sim` | MRT3D Sim detail page (personal project) — overview, capabilities, architecture, status, attribution, disclaimer |
+| `/projects` | 307 redirect → `/#projects` |
+| `/sitemap.xml` · `/robots.txt` · `/llms.txt` | Generated from `src/app/sitemap.ts`, `robots.ts`, `llms.txt/route.ts` |
 
 ## Keyboard shortcuts
 
@@ -75,6 +78,7 @@ cp .env.example .env.local
 |---|---|
 | `NEXT_PUBLIC_BUILD_SHA` | Git commit SHA — set in Vercel project settings as `$VERCEL_GIT_COMMIT_SHA` |
 | `NEXT_PUBLIC_BUILD_DATE` | Deploy date YYYY-MM-DD (auto-set by `next.config.ts` at build time) |
+| `GOOGLE_SITE_VERIFICATION` | Optional. Google Search Console HTML-tag token; emits `<meta name="google-site-verification">` when set. Builds fine without it. |
 
 ## Deploy
 
@@ -84,6 +88,50 @@ In Vercel project settings → Environment Variables, add:
 ```
 NEXT_PUBLIC_BUILD_SHA = $VERCEL_GIT_COMMIT_SHA
 ```
+
+## SEO & structured data
+
+| What | Where |
+|---|---|
+| Canonical origin, identity, profile links | `src/lib/site.ts` (`SITE`) — the only place the domain is hardcoded |
+| Global metadata, title template (`%s \| didapatria`), Person + WebSite JSON-LD | `src/app/layout.tsx` |
+| Home canonical + `ProfilePage` JSON-LD | `src/app/page.tsx` (UI lives in `src/components/HomeContent.tsx`) |
+| MRT3D Sim content, metadata and JSON-LD nodes | `src/data/mrt3dSim.ts` → used by the home card, the detail page and `/llms.txt` |
+| JSON-LD rendering (escaped `<`) | `src/components/JsonLd.tsx` |
+| OG/Twitter images | `opengraph-image.tsx` / `twitter-image.tsx` (root and `projects/mrt3d-sim/`) — text cards, not screenshots |
+
+Stable entity IDs (same `@id` on every page):
+
+| Entity | `@id` |
+|---|---|
+| Person | `https://didapatria.vercel.app/#person` |
+| WebSite | `https://didapatria.vercel.app/#website` |
+| ProfilePage (home) | `https://didapatria.vercel.app/#profile` |
+| MRT3D Sim (CreativeWork, `hasPart` → 7 `SoftwareSourceCode` repos) | `https://didapatria.vercel.app/projects/mrt3d-sim#project` |
+| MRT3D Sim WebPage | `https://didapatria.vercel.app/projects/mrt3d-sim#webpage` |
+| Breadcrumb (Home → MRT3D Sim) | `https://didapatria.vercel.app/projects/mrt3d-sim#breadcrumb` |
+
+The project links to the Person through `creator` / `author`, never `sameAs`. The sitemap has no `lastmod` on purpose (no reliable per-page date).
+
+### Google Search Console
+
+1. Search Console → Add property → URL prefix `https://didapatria.vercel.app/` → HTML tag method; copy only the `content` value.
+2. Vercel → Environment Variables → `GOOGLE_SITE_VERIFICATION=<token>` (Production) → redeploy → Verify.
+3. Sitemaps → submit `https://didapatria.vercel.app/sitemap.xml`.
+4. URL Inspection → `https://didapatria.vercel.app/` and `https://didapatria.vercel.app/projects/mrt3d-sim` → Request indexing.
+
+Check structured data with https://validator.schema.org (Schema.org validity) and https://search.google.com/test/rich-results (Google rich-result eligibility — a valid entity is not automatically eligible).
+
+### Updating MRT3D Sim
+
+Edit `src/data/mrt3dSim.ts` — the card, detail page, metadata, JSON-LD and `/llms.txt` all read from it, so visible text and structured data stay in sync.
+
+- **Status** — `status` and the `creativeWorkStatus` in `MRT3D_SIM_NODES`; phase table is `STATUS_ROWS` in `src/app/projects/mrt3d-sim/page.tsx`.
+- **Stack / repos** — `stack`, `repos` (each repo becomes a `SoftwareSourceCode` node; keep language and licence accurate).
+- **Description** — `summary`, `cardDescription`, `metaDescription`. Keep the `disclaimer` unchanged.
+- **Public demo URL** — none exists yet (repos say "no deploy, no hosting"). When one does, add it to the page's hero buttons and project links.
+- **Screenshots** — only real screenshots; put them in `public/projects/mrt3d-sim/`, render with `next/image` and descriptive `alt`, and add `image` to the CreativeWork node.
+- **Identity links** — `SITE` in `src/lib/site.ts`.
 
 ## Changelog
 
