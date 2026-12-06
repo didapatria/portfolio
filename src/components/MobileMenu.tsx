@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
@@ -41,13 +42,13 @@ export function MobileMenu({ open, onClose, activeSection }: MobileMenuProps) {
         >
           {/* Top bar mirrors Navbar */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 48 }}>
-            <a
-              href="#home"
+            <Link
+              href="/#home"
               onClick={onClose}
               style={{ fontFamily: 'var(--font-sans)', fontWeight: 700, fontSize: 14, color: 'var(--fg-1)', textDecoration: 'none' }}
             >
               AFP
-            </a>
+            </Link>
             <button
               onClick={onClose}
               aria-label="Close navigation"
@@ -67,9 +68,9 @@ export function MobileMenu({ open, onClose, activeSection }: MobileMenuProps) {
 
           <nav style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 40, flex: 1 }}>
             {LINKS.map(({ label, section }) => (
-              <a
+              <Link
                 key={section}
-                href={`#${section}`}
+                href={`/#${section}`}
                 onClick={onClose}
                 style={{
                   fontFamily: 'var(--font-sans)',
@@ -82,7 +83,7 @@ export function MobileMenu({ open, onClose, activeSection }: MobileMenuProps) {
                 }}
               >
                 {label}
-              </a>
+              </Link>
             ))}
           </nav>
 

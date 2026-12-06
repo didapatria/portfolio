@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
 import { Menu } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
@@ -62,8 +63,8 @@ export function Navbar() {
           padding: '0 24px',
         }}
       >
-        <a
-          href="#home"
+        <Link
+          href="/#home"
           style={{
             fontFamily: 'var(--font-sans)',
             fontWeight: 700,
@@ -74,7 +75,7 @@ export function Navbar() {
           }}
         >
           AFP
-        </a>
+        </Link>
 
         <div
           className="nav-available"
@@ -95,9 +96,9 @@ export function Navbar() {
           style={{ alignItems: 'center', gap: 24 }}
         >
           {LINKS.map(({ label, section }) => (
-            <a
+            <Link
               key={section}
-              href={`#${section}`}
+              href={`/#${section}`}
               style={{
                 fontFamily: 'var(--font-sans)',
                 fontSize: 13,
@@ -107,7 +108,7 @@ export function Navbar() {
               }}
             >
               {label}
-            </a>
+            </Link>
           ))}
           <ThemeToggle />
         </nav>
