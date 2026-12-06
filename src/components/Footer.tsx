@@ -8,6 +8,7 @@ const NAV = [
   { label: 'About',      href: '/#about' },
   { label: 'Projects',   href: '/#projects' },
   { label: 'Case Study', href: '/mrt' },
+  { label: 'MRT3D Sim',  href: '/projects/mrt3d-sim' },
 ];
 
 const SOCIAL = [

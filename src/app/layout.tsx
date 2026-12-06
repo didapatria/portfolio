@@ -4,6 +4,8 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { ScrollToTop } from '@/components/ScrollToTop';
 import { KeyboardShortcuts } from '@/components/KeyboardShortcuts';
+import { JsonLd } from '@/components/JsonLd';
+import { SITE, BASE_OPEN_GRAPH, PERSON_NODE, WEBSITE_NODE } from '@/lib/site';
 import './globals.css';
 
 const geistSans = Geist({
@@ -18,19 +20,22 @@ const geistMono = Geist_Mono({
   display: 'swap',
 });
 
-const TITLE = 'Adinda Fadhil Patria — Fullstack Engineer';
-const DESCRIPTION = 'Fullstack engineer building complete systems — design tokens to E2E tests to production. Currently at PT MRT Jakarta.';
+const TITLE = `${SITE.name} (${SITE.handle}) — Fullstack Engineer`;
+const DESCRIPTION = `Portfolio of ${SITE.name}, also known as ${SITE.handle}: a fullstack software engineer in South Jakarta building complete systems — enterprise platforms, web apps, and personal projects including MRT3D Sim.`;
 
 export const metadata: Metadata = {
-  title: TITLE,
+  metadataBase: new URL(SITE.url),
+  title: { default: TITLE, template: `%s | ${SITE.handle}` },
   description: DESCRIPTION,
-  metadataBase: new URL('https://didapatria.dev'),
+  applicationName: SITE.name,
+  authors: [{ name: SITE.name, url: SITE.url }],
+  creator: SITE.name,
+  robots: { index: true, follow: true },
   openGraph: {
+    ...BASE_OPEN_GRAPH,
     title: TITLE,
     description: DESCRIPTION,
-    url: 'https://didapatria.dev',
-    siteName: 'Adinda Fadhil Patria',
-    locale: 'en_US',
+    url: '/',
     type: 'website',
   },
   twitter: {
@@ -42,6 +47,9 @@ export const metadata: Metadata = {
     icon: '/didapatria.svg',
     shortcut: '/didapatria.svg',
   },
+  verification: process.env.GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+    : undefined,
 };
 
 const themeScript = `(function(){try{var t=localStorage.getItem('theme');var p=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.classList.add(t==='light'||t==='dark'?t:p);}catch(e){}})();`;
@@ -51,9 +59,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <JsonLd graph={[PERSON_NODE, WEBSITE_NODE]} />
       </head>
       <body>
-        <a href="#home" className="skip-link">Skip to content</a>
+        <a href="#main" className="skip-link">Skip to content</a>
         <Navbar />
         {children}
         <Footer />

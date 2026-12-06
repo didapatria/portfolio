@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { MonoChip } from './MonoChip';
-import { StatusBadge } from './StatusBadge';
+import { StatusBadge, type StatusVariant } from './StatusBadge';
 
 interface ProjectLink {
   label: string;
@@ -15,12 +15,13 @@ interface ProjectCardProps {
   variant: 'featured' | 'standard';
   title: string;
   period: string;
-  status: 'live' | 'thesis' | 'enterprise';
+  status: Exclude<StatusVariant, 'confidential' | 'personal'>;
   description: string;
   stackChips: string[];
   links?: ProjectLink[];
   metrics?: string[];
   confidential?: boolean;
+  personal?: boolean;
 }
 
 function linkKind(href: string): 'anchor' | 'internal' | 'external' {
@@ -34,6 +35,7 @@ export function ProjectCard({
   title, period, status, description,
   stackChips, links = [], metrics = [],
   confidential = false,
+  personal = false,
 }: ProjectCardProps) {
   const featured = variant === 'featured';
 
@@ -52,6 +54,7 @@ export function ProjectCard({
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
           <StatusBadge variant={status} />
           {confidential && <StatusBadge variant="confidential" />}
+          {personal && <StatusBadge variant="personal" />}
         </div>
         <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--fg-4)', letterSpacing: '0.04em', flexShrink: 0 }}>
           {period}

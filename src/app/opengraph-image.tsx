@@ -96,7 +96,7 @@ export default async function OG() {
           }}
         >
           <span style={{ fontFamily: 'monospace', fontSize: 16, color: '#71717a', letterSpacing: 1.5 }}>
-            didapatria.dev
+            didapatria.vercel.app
           </span>
           <span style={{ fontFamily: 'monospace', fontSize: 16, color: '#3f3f46', letterSpacing: 1.5 }}>
             v3.0.0
