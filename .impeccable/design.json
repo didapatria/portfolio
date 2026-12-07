@@ -1,0 +1,395 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T10:59:36.551822+00:00",
+  "title": "Design System: Adinda Fadhil Patria · Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Timetable Paper (day)",
+        "tonalRamp": [
+          "#1f1f1c",
+          "#3a3a35",
+          "#55554f",
+          "#76766f",
+          "#9a9a93",
+          "#c0c0b9",
+          "#e2e2dc",
+          "#f6f6f3"
+        ]
+      },
+      "tint": {
+        "role": "neutral",
+        "displayName": "Press Tint (day)",
+        "tonalRamp": [
+          "#1c1c1a",
+          "#363632",
+          "#52524c",
+          "#73736c",
+          "#97978f",
+          "#bdbdb6",
+          "#dcdcd6",
+          "#ebebe6"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink (day)",
+        "tonalRamp": [
+          "#141414",
+          "#2a2a28",
+          "#45453f",
+          "#66665f",
+          "#8a8a83",
+          "#b0b0a9",
+          "#d3d3cc",
+          "#f6f6f3"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Second Ink (day)",
+        "tonalRamp": [
+          "#141414",
+          "#2a2a28",
+          "#45453f",
+          "#66665f",
+          "#8a8a83",
+          "#b0b0a9",
+          "#d3d3cc",
+          "#f6f6f3"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Third Ink (day)",
+        "tonalRamp": [
+          "#141414",
+          "#2a2a28",
+          "#45453f",
+          "#66665f",
+          "#8a8a83",
+          "#b0b0a9",
+          "#d3d3cc",
+          "#f6f6f3"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline (day)",
+        "tonalRamp": [
+          "#141414",
+          "#2a2a28",
+          "#45453f",
+          "#66665f",
+          "#8a8a83",
+          "#b0b0a9",
+          "#d3d3cc",
+          "#f6f6f3"
+        ]
+      },
+      "signal": {
+        "role": "primary",
+        "displayName": "Signal Red (day)",
+        "tonalRamp": [
+          "#3d0f08",
+          "#5e170c",
+          "#82200f",
+          "#b8301c",
+          "#d9472f",
+          "#f06a4f",
+          "#f7a593",
+          "#fbe0d9"
+        ]
+      },
+      "night-paper": {
+        "role": "neutral",
+        "displayName": "Timetable Paper (night)",
+        "tonalRamp": [
+          "#121211",
+          "#1c1c1a",
+          "#34342f",
+          "#55544e",
+          "#7a7973",
+          "#94938c",
+          "#b9b8b1",
+          "#ecebe6"
+        ]
+      },
+      "night-tint": {
+        "role": "neutral",
+        "displayName": "Press Tint (night)",
+        "tonalRamp": [
+          "#121211",
+          "#1c1c1a",
+          "#34342f",
+          "#55544e",
+          "#7a7973",
+          "#94938c",
+          "#b9b8b1",
+          "#ecebe6"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Ink (night)",
+        "tonalRamp": [
+          "#121211",
+          "#1c1c1a",
+          "#34342f",
+          "#55544e",
+          "#7a7973",
+          "#94938c",
+          "#b9b8b1",
+          "#ecebe6"
+        ]
+      },
+      "night-ink-2": {
+        "role": "neutral",
+        "displayName": "Second Ink (night)",
+        "tonalRamp": [
+          "#121211",
+          "#1c1c1a",
+          "#34342f",
+          "#55544e",
+          "#7a7973",
+          "#94938c",
+          "#b9b8b1",
+          "#ecebe6"
+        ]
+      },
+      "night-ink-3": {
+        "role": "neutral",
+        "displayName": "Third Ink (night)",
+        "tonalRamp": [
+          "#121211",
+          "#1c1c1a",
+          "#34342f",
+          "#55544e",
+          "#7a7973",
+          "#94938c",
+          "#b9b8b1",
+          "#ecebe6"
+        ]
+      },
+      "night-hairline": {
+        "role": "neutral",
+        "displayName": "Hairline (night)",
+        "tonalRamp": [
+          "#121211",
+          "#1c1c1a",
+          "#34342f",
+          "#55544e",
+          "#7a7973",
+          "#94938c",
+          "#b9b8b1",
+          "#ecebe6"
+        ]
+      },
+      "night-signal": {
+        "role": "primary",
+        "displayName": "Signal Red (night)",
+        "tonalRamp": [
+          "#3d0f08",
+          "#5e170c",
+          "#82200f",
+          "#b8301c",
+          "#d9472f",
+          "#f06a4f",
+          "#f7a593",
+          "#fbe0d9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home masthead name only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Case-study titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section heads under a 3px ink rule."
+      },
+      "row-title": {
+        "displayName": "Row title",
+        "purpose": "Project, role and institution names in timetable rows; case-study h3."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Masthead intro and case-study lead."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose at the 36em measure; cells at 15px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Sentence-case column heads and footer heads, ink-2."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Geist Mono tabular: periods, dates, figures only."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "dur",
+        "value": "120ms ease",
+        "purpose": "The only motion: colour, tint, underline and arrow transitions on hover/focus. Zeroed under prefers-reduced-motion."
+      },
+      {
+        "name": "arrow-nudge",
+        "value": "translateX(-4px) to none; link-arrow translateX(2px)",
+        "purpose": "Row arrow reveal and breadcrumb arrow on hover/focus."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack-dl",
+        "value": "560px"
+      },
+      {
+        "name": "stack-table",
+        "value": "760px"
+      },
+      {
+        "name": "single-column-case",
+        "value": "900px"
+      }
+    ],
+    "editions": {
+      "day": ":root (default, color-scheme: light)",
+      "night": ":root.dark (color-scheme: dark)",
+      "toggle": "ThemeToggle swaps the dark/light class on <html> and stores it in localStorage 'theme'"
+    }
+  },
+  "components": [
+    {
+      "name": "Site Header",
+      "kind": "nav",
+      "refersTo": "site-header",
+      "description": "Sticky 52px header: AFP monogram left, text links and theme toggle right.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-mono\" href=\"#\">AFP</a><nav class=\"ds-nav\"><a href=\"#\">Work</a><a href=\"#\">Experience</a><a href=\"#\">Contact</a><button class=\"ds-toggle\" aria-label=\"Switch to dark theme\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/></svg></button></nav></header>",
+      "css": ".ds-header{display:flex;align-items:center;gap:24px;height:52px;padding:0 24px;background:var(--paper);color:var(--ink);border-bottom:1px solid var(--hairline);font-family:var(--font-sans)} .ds-mono{font-weight:700;font-size:15px;letter-spacing:-0.01em;margin-right:auto;color:inherit;text-decoration:none} .ds-nav{display:flex;align-items:center;gap:24px} .ds-nav a{font-size:14px;color:var(--ink-2);text-decoration:none;padding:12px 0;transition:color 120ms ease} .ds-nav a:hover{color:var(--ink)} .ds-toggle{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:none;border:0;color:var(--ink-2);cursor:pointer;transition:color 120ms ease} .ds-toggle:hover{color:var(--ink)} .ds-header :focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px}"
+    },
+    {
+      "name": "Inline Link",
+      "kind": "custom",
+      "refersTo": "link",
+      "description": "Text link with a hairline underline that darkens on hover.",
+      "html": "<p class=\"ds-p\">Source on <a class=\"ds-link\" href=\"#\">GitHub</a>.</p>",
+      "css": ".ds-p{font-family:var(--font-sans);font-size:16px;color:var(--ink-2)} .ds-link{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--hairline);transition:text-decoration-color 120ms ease} .ds-link:hover{text-decoration-color:currentColor} .ds-link:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px}"
+    },
+    {
+      "name": "Section Head",
+      "kind": "custom",
+      "refersTo": "section-head",
+      "description": "3px ink rule over a 22px section title with an optional ink-3 aside.",
+      "html": "<div class=\"ds-sh\"><h2>Selected work</h2><p>Newest first</p></div>",
+      "css": ".ds-sh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-top:3px solid var(--ink);padding-top:12px;font-family:var(--font-sans);color:var(--ink)} .ds-sh h2{margin:0;font-size:22px;font-weight:650;letter-spacing:-0.015em;line-height:1.2} .ds-sh p{margin:0;font-size:14px;color:var(--ink-3)}"
+    },
+    {
+      "name": "Timetable",
+      "kind": "custom",
+      "refersTo": "timetable-row",
+      "description": "Signature ruled table. Mono period first; row hover/focus tints the row and draws the signal arrow; only 'current' is red.",
+      "html": "<table class=\"ds-tt\"><thead><tr><th>Period</th><th>Project</th><th>Built with</th><th>Status</th></tr></thead><tbody><tr><td class=\"ds-when\">2025–now</td><td><a class=\"ds-rt\" href=\"#\">MRT3D Sim<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a><span class=\"ds-note\">Independent concept/demo</span></td><td>Three.js, Go, PostgreSQL</td><td class=\"ds-current\">In development</td></tr><tr><td class=\"ds-when\">2024</td><td><a class=\"ds-rt\" href=\"#\">MRT Station Dashboard<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a><span class=\"ds-note\">Independent full-stack project</span></td><td>Next.js, NestJS</td><td>Shipped</td></tr></tbody></table>",
+      "css": ".ds-tt{width:100%;border-collapse:collapse;font-family:var(--font-sans)} .ds-tt th{text-align:left;font-size:13px;font-weight:600;color:var(--ink-2);padding:10px 20px 10px 0;border-bottom:1px solid var(--ink)} .ds-tt td{vertical-align:top;padding:16px 20px 16px 0;border-bottom:1px solid var(--hairline);font-size:15px;line-height:1.5;color:var(--ink-2)} .ds-tt tbody tr{transition:background-color 120ms ease} .ds-tt tbody tr:has(a:hover),.ds-tt tbody tr:has(a:focus-visible){background:var(--tint)} .ds-when{font-family:var(--font-mono);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;width:1%} .ds-rt{display:inline-flex;align-items:baseline;gap:8px;font-weight:600;font-size:17px;letter-spacing:-0.01em;color:var(--ink);text-decoration:none} .ds-rt svg{align-self:center;color:var(--signal);opacity:0;transform:translateX(-4px);transition:opacity 120ms ease,transform 120ms ease} .ds-tt tr:has(a:hover) .ds-rt svg,.ds-tt tr:has(a:focus-visible) .ds-rt svg{opacity:1;transform:none} .ds-rt:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px} .ds-note{display:block;margin-top:4px;font-size:14px;color:var(--ink-3)} .ds-current{color:var(--signal);font-weight:600}"
+    },
+    {
+      "name": "Title Block",
+      "kind": "custom",
+      "refersTo": "dl-grid",
+      "description": "Case-study facts as a definition grid opened by a 3px ink rule.",
+      "html": "<dl class=\"ds-dl\"><dt>Role</dt><dd>Sole developer</dd><dt>Stack</dt><dd>Next.js, NestJS, PostgreSQL</dd></dl>",
+      "css": ".ds-dl{display:grid;grid-template-columns:minmax(120px,200px) 1fr;margin:0;border-top:3px solid var(--ink);font-family:var(--font-sans);font-size:15px} .ds-dl dt,.ds-dl dd{margin:0;padding:12px 0;border-bottom:1px solid var(--hairline)} .ds-dl dt{font-weight:600;color:var(--ink);padding-right:20px} .ds-dl dd{color:var(--ink-2)}"
+    },
+    {
+      "name": "Disclaimer Notice",
+      "kind": "card",
+      "refersTo": "notice",
+      "description": "The only bordered box: hairline border on press tint, square. Carries the not-official-product disclaimers.",
+      "html": "<p class=\"ds-notice\">MRT3D Sim is an independent personal concept/demo project and is not an official product of PT MRT Jakarta (Perseroda). All operational data is simulated.</p>",
+      "css": ".ds-notice{border:1px solid var(--hairline);background:var(--tint);padding:14px 16px;margin:0;max-width:36em;font-family:var(--font-sans);font-size:15px;line-height:1.55;color:var(--ink)}"
+    },
+    {
+      "name": "Route Diagram",
+      "kind": "custom",
+      "refersTo": "route",
+      "description": "Vertical strip map of a data path: ink line, ringed stops, filled terminus.",
+      "html": "<ol class=\"ds-route\"><li><span class=\"s\">Browser</span><span class=\"v\">Next.js client</span></li><li><span class=\"s\">API</span><span class=\"v\">NestJS</span></li><li class=\"t\"><span class=\"s\">Database</span><span class=\"v\">PostgreSQL</span></li></ol>",
+      "css": ".ds-route{list-style:none;margin:0;padding:0;font-family:var(--font-sans)} .ds-route li{position:relative;padding:0 0 22px 36px} .ds-route li::before{content:'';position:absolute;left:7px;top:8px;bottom:-8px;width:3px;background:var(--ink)} .ds-route li:last-child::before{display:none} .ds-route li::after{content:'';position:absolute;left:0;top:4px;width:17px;height:17px;box-sizing:border-box;border:3px solid var(--ink);border-radius:50%;background:var(--paper)} .ds-route li.t::after{background:var(--ink)} .ds-route .s{display:block;font-weight:600;color:var(--ink)} .ds-route .v{display:block;font-size:14px;color:var(--ink-3)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Printed Timetable",
+    "overview": "The portfolio is set like a railway timetable book: paper ground, black ink, heavy ink rules that open each table and section, hairlines between rows. Every project and role is one ruled row read left to right (period, what, provenance, built with, status), and each linked row opens a case study. Content is the interface; there is no chrome beyond a thin header and a ruled footer.\n\nTwo editions share one structure. The **day edition** is the default (`:root`, `color-scheme: light`): neutral paper, black ink, two greys. The **night edition** (`:root.dark`, `color-scheme: dark`) is the same book printed on near-black paper in warm off-white ink. Only the token values change between editions; no component carries edition-specific rules.\n\nThe world exists to refuse the generic dark developer portfolio: no cards, pills, status LEDs, count-up stats, skill bars, gradients, glow or entrance animation. Credibility comes from the facts in the rows, set plainly. Density is that of a reference document: generous measure, tight rows, nothing decorative.",
+    "keyCharacteristics": [
+      "Ruled tables are the primary layout device; a heavy 3px ink rule opens every table, section and title block, 1px hairlines separate rows.",
+      "One sans family (Geist) for everything; Geist Mono only for periods, dates and figures, tabular.",
+      "One accent, signal red, used only for \"current\" marks and the focus ring.",
+      "Flat, unrounded (2px maximum), unshadowed; depth is never simulated.",
+      "Motion is limited to 120ms colour, tint and 2px arrow transitions on hover/focus."
+    ],
+    "rules": [
+      {
+        "name": "The One Signal Rule",
+        "body": "Signal red means \"current\" or \"focus\". A link, a heading, a button, a brand mark or a decorative accent never takes it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Editions Rule",
+        "body": "Day is `:root`; night is `:root.dark`. Components reference role tokens (`--paper`, `--ink`, `--signal`...) only; no hex value appears in a component.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Hierarchy Rule",
+        "body": "Text steps down ink, ink-2, ink-3 by importance. Do not add a fourth grey or tint text with colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono-For-Figures Rule",
+        "body": "Geist Mono sets periods, dates and code only. Never a label, heading, nav item, tag or \"terminal\" flourish.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence-Case Label Rule",
+        "body": "Labels are 13px semibold sentence case in ink-2. No uppercase, no letter-spaced tracking, no eyebrow or kicker above a heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rules-Not-Shadows Rule",
+        "body": "If something needs separation, draw a rule (3px ink to open, 1px hairline to divide). Never a shadow, glow, gradient or card.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do present every project, role, course and degree as a row in a ruled `.tt` timetable: period first in Geist Mono, then what, then provenance/stack/status.",
+      "Do open sections, title blocks and the footer with a 3px ink rule and divide rows with 1px hairlines.",
+      "Do use only the role tokens (`--paper`, `--tint`, `--ink`, `--ink-2`, `--ink-3`, `--hairline`, `--rule`, `--signal`, `--focus`) so both editions work; check every new surface in day (`:root`) and night (`:root.dark`).",
+      "Do keep signal red for \"current\" (in-development status, current role) and the focus ring only.",
+      "Do keep hover/focus states in CSS at 120ms (`--dur`), colour and tint only, and make every hover state reachable by keyboard focus.",
+      "Do keep the MRT3D Sim and MRT Station Dashboard disclaimers in a `.notice` on their pages, and the MRT3D Sim disclaimer wherever that project is presented.",
+      "Do state facts plainly in sentence case; let links to repos, deploys and reports carry the evidence."
+    ],
+    "donts": [
+      "Don't use cards, tiles, bento grids or boxed panels for content; the notice is the only bordered box.",
+      "Don't use pills, badges, tags or chips, including for tech stacks or statuses; list stacks as plain comma-separated text.",
+      "Don't add status LEDs, pulsing or blinking dots, \"online\" indicators or terminal cursors.",
+      "Don't add count-up numbers, stat tiles, KPI rows, skill percentage bars or proficiency meters.",
+      "Don't put eyebrow or kicker labels above headings, number sections (\"01 /\"), or set labels in uppercase tracked mono.",
+      "Don't use gradients, glow, box shadows, text shadows, blur or glass.",
+      "Don't round anything above 2px.",
+      "Don't add entrance, scroll-triggered, parallax, typewriter or ambient animation; no motion beyond the 120ms state transitions.",
+      "Don't use Geist Mono for anything but periods, dates, figures and code.",
+      "Don't use signal red for links, headings, buttons, the monogram or decoration.",
+      "Don't add a third typeface, icon glyphs as decoration, or emoji.",
+      "Don't hard-code hex in components or write JS hover handlers (`onMouseEnter`) for visual state."
+    ]
+  }
+}

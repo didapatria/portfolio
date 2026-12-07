@@ -14,51 +14,23 @@ No test suite — UI-only portfolio.
 
 ## Stack
 
-Next.js 16 · App Router · React 19 · Tailwind v4 · Framer Motion · TypeScript strict
+Next.js 16 · App Router · React 19 · Tailwind v4 (preflight only) · TypeScript strict · lucide-react
 
 ## Architecture
 
-Hybrid: SPA scroll for `/` (Home · About · Projects), dedicated routes `/mrt` (case study) and `/projects/mrt3d-sim` (personal project). v3.0.0.
+Routes: `/` (Work · Experience · Contact anchors), `/mrt` (MRT Station Dashboard case study, independent project), `/projects/mrt3d-sim` (MRT3D Sim, independent project). Everything is a server component except `ThemeToggle`.
 
-**SEO** — domain and identity live only in `src/lib/site.ts`; MRT3D Sim facts live only in `src/data/mrt3dSim.ts` (card, page, metadata, JSON-LD, `/llms.txt`). Page-level `openGraph` replaces the root one, so spread `BASE_OPEN_GRAPH`. JSON-LD via `JsonLd` in server components only. Details: README → SEO & structured data.
+**SEO** — domain and identity live only in `src/lib/site.ts`; MRT3D Sim facts live only in `src/data/mrt3dSim.ts` (table row, page, metadata, JSON-LD, `/llms.txt`). Page-level `openGraph` replaces the root one, so spread `BASE_OPEN_GRAPH`. JSON-LD via `JsonLd` in server components only. Entity `@id`s are stable; do not rename them. Details: README → SEO & structured data.
 
-**Token system** — `src/styles/tokens.css` is the only source of truth for color, type, spacing, and motion. **No hex values in components** — always use `var(--*)`. Tokens imported in `globals.css` and available everywhere. Light mode via `@media (prefers-color-scheme: light)` overrides in the same file.
+**Design** — "The Printed Timetable": see `DESIGN.md` (authoritative) and `PRODUCT.md` (product truth). Short version:
+- Tokens in `src/styles/tokens.css` (`--paper`, `--tint`, `--ink`, `--ink-2`, `--ink-3`, `--hairline`, `--rule`, `--signal`); day edition is `:root`, night edition is `:root.dark`. No hex values in components.
+- Component classes in `src/styles/timetable.css` (`.tt` ruled tables, `.section-head`, `.dl-grid`, `.route`, `.case-*`, `.notice`, `.link`). Hover/focus states are CSS, never `onMouseEnter`.
+- Case studies use `CaseStudy`, `CaseSection`, `RouteDiagram` from `src/components/CaseStudy.tsx`.
+- Do not reintroduce: cards, pills/badges, status LEDs or pulsing dots, count-up stats, skill percentage bars, eyebrow/kicker labels, section numbers, gradients, glow, shadows, radius above 2px, entrance or scroll animation, uppercase tracked mono labels. Geist Mono only for periods and figures.
+- Signal red marks only "current" (in development, current role) and focus.
 
-**Type classes** — `.t-display-xl`, `.t-display-md`, `.t-display-sm`, `.t-body-lg`, `.t-body`, `.t-body-sm`, `.t-mono-label`, `.t-mono-xs`, `.t-mono-data`, `.t-mono-tabular` — all defined in `tokens.css`, used as `className` strings. Never write raw font/size/tracking inline; use these.
-
-**Component rules:**
-- Named exports on all components; `default export` only for App Router page files
-- Components with event handlers (`onMouseEnter`, `useState`, `useEffect`) must have `'use client'` at top
-- `LEDDot pulse` — only ONE animate-pulse LED allowed per viewport (the banner). All other LEDs are static
-- No scale transforms on hover — `transition-colors` only (`background-color`, `border-color`, `color`)
-
-**Surface hierarchy** (most important to get right):
-| Token | Where |
-|---|---|
-| `--surface-0` / `var(--surface-0)` | `SystemBanner`, `FooterSection`, `TerminalBlock` background |
-| `--bg` | page `<html>` background |
-| `--card` | all `OpsCard` instances |
-| `--surface-3` | `MonoChip` background, row hover |
-
-**Boot sequence** (`StatTile`) — fires once per session via `sessionStorage.bootDone`. The last tile (`isLast={true}`) sets the flag. If `prefers-reduced-motion` or flag already set, tiles render at final value instantly. Stagger: tile 1 at 100ms, tile 2 at 280ms, tile 3 at 460ms.
-
-**Accent line** — 2px `linear-gradient(90deg, var(--primary) → transparent)`. Used on `OpsCard` (absolute top), stat tiles, and `.accent-line` utility class in `SectionLabel`. Never use status colors for accent lines.
-
-## Key Files
-
-| File | Purpose |
-|---|---|
-| `src/styles/tokens.css` | All CSS vars, type classes, keyframes, responsive banner classes |
-| `src/components/SystemBanner.tsx` | Fixed 32px banner; live clock (`Asia/Jakarta`); colon-blink animation |
-| `src/components/StatTile.tsx` | Boot sequence + count-up; `useReducedMotion` hook lives here |
-| `src/components/OpsCard.tsx` | Card wrapper — always use this, never raw `div` for cards |
-| `src/app/globals.css` | Imports tokens + base reset only; no styles here |
-| `src/app/layout.tsx` | Font vars (`--font-display`, `--font-mono`, `--font-body`) set here via `next/font` |
+**Truth** — MRT3D Sim and MRT Station Dashboard are independent projects; both keep their not-official PT MRT Jakarta disclaimers. The owner's PT MRT Jakarta contract role is separate. Facts come from the public repos; never invent metrics.
 
 ## Conventions
 
-- `padding: '128px 0'` desktop section rhythm; `'64px 0'` mobile
-- Content max-width: `1200px`, centered with `padding: '0 32px'`
-- Inline `style` for layout/tokens; `className` only for type utility classes
-- Responsive overrides via `<style>{...}` JSX blocks inside section components (scoped CSS)
 - Commit format: `feat(scope):`, `fix(scope):`, `chore:` — subject ≤72 chars

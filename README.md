@@ -1,50 +1,32 @@
 # Adinda Fadhil Patria — Portfolio
 
-Refined Minimal Dark portfolio — hybrid SPA + dedicated `/mrt` case study route, Geist, zinc palette, dark/light toggle.
+Portfolio of Adinda Fadhil Patria (didapatria), designed as a printed timetable of work: ruled tables, Geist, paper-and-ink day and night editions. See `DESIGN.md` and `PRODUCT.md`.
 
 <p>
   <a href="https://didapatria.vercel.app">
     <img src="https://img.shields.io/badge/Live-didapatria.vercel.app-0a1322?logo=vercel&logoColor=white" alt="Live" />
   </a>
-  <img src="https://img.shields.io/badge/version-3.0.0-1d6fe8" />
+  <img src="https://img.shields.io/badge/version-4.0.0-1d6fe8" />
   <img src="https://img.shields.io/badge/Next.js-16-black?logo=next.js&logoColor=white" />
   <img src="https://img.shields.io/badge/Tailwind-v4-06B6D4?logo=tailwindcss&logoColor=white" />
 </p>
 
 **Live:** https://didapatria.vercel.app
 
-**MRT Project:** https://mrt-station-dashboard.vercel.app
-
 ## Routes
-
-Hybrid — landing scrolls between anchor sections; case studies and project pages live on their own routes.
 
 | Route | Content |
 |---|---|
-| `/#home` | Hero — name 80px, bio, CTAs, "Featured Work" MRT card + 3 stat tiles |
-| `/#about` | Timeline (work + edu), ranked top-6 skill bars, cert accordion |
-| `/#projects` | MRT featured + MRT3D Sim + SIRAM full-width, Ruas / Alturian two-up |
-| `/mrt` | Case study — 6 sections, arch diagram, 3 challenges |
-| `/projects/mrt3d-sim` | MRT3D Sim detail page (personal project) — overview, capabilities, architecture, status, attribution, disclaimer |
-| `/projects` | 307 redirect → `/#projects` |
+| `/` | Masthead, Selected work table, Experience, Tools, Education, Certifications; footer holds contact (`#contact`) |
+| `/projects/mrt3d-sim` | MRT3D Sim case study (independent personal project) |
+| `/mrt` | MRT Station Dashboard case study (independent project) |
+| `/projects` | 307 redirect → `/#work` |
 | `/sitemap.xml` · `/robots.txt` · `/llms.txt` | Generated from `src/app/sitemap.ts`, `robots.ts`, `llms.txt/route.ts` |
-
-## Keyboard shortcuts
-
-Type `g` then one of:
-
-| Keys | Goes to |
-|---|---|
-| `g h` | `/#home` |
-| `g a` | `/#about` |
-| `g p` | `/#projects` |
-| `g m` | `/mrt` |
 
 ## Tech Stack
 
 - Next.js 16 (App Router)
 - Tailwind v4
-- Framer Motion
 - TypeScript strict
 - lucide-react
 - Google Fonts: Geist · Geist Mono
@@ -96,7 +78,7 @@ NEXT_PUBLIC_BUILD_SHA = $VERCEL_GIT_COMMIT_SHA
 | Canonical origin, identity, profile links | `src/lib/site.ts` (`SITE`) — the only place the domain is hardcoded |
 | Global metadata, title template (`%s \| didapatria`), Person + WebSite JSON-LD | `src/app/layout.tsx` |
 | Home canonical + `ProfilePage` JSON-LD | `src/app/page.tsx` (UI lives in `src/components/HomeContent.tsx`) |
-| MRT3D Sim content, metadata and JSON-LD nodes | `src/data/mrt3dSim.ts` → used by the home card, the detail page and `/llms.txt` |
+| MRT3D Sim content, metadata and JSON-LD nodes | `src/data/mrt3dSim.ts` → used by the home table row, the case study and `/llms.txt` |
 | JSON-LD rendering (escaped `<`) | `src/components/JsonLd.tsx` |
 | OG/Twitter images | `opengraph-image.tsx` / `twitter-image.tsx` (root and `projects/mrt3d-sim/`) — text cards, not screenshots |
 
@@ -124,16 +106,22 @@ Check structured data with https://validator.schema.org (Schema.org validity) an
 
 ### Updating MRT3D Sim
 
-Edit `src/data/mrt3dSim.ts` — the card, detail page, metadata, JSON-LD and `/llms.txt` all read from it, so visible text and structured data stay in sync.
+Edit `src/data/mrt3dSim.ts` — the home table row, case study, metadata, JSON-LD and `/llms.txt` all read from it, so visible text and structured data stay in sync.
 
-- **Status** — `status` and the `creativeWorkStatus` in `MRT3D_SIM_NODES`; phase table is `STATUS_ROWS` in `src/app/projects/mrt3d-sim/page.tsx`.
+- **Status** — `status` and the `creativeWorkStatus` in `MRT3D_SIM_NODES`; phase table is `STATUS` in `src/app/projects/mrt3d-sim/page.tsx`; the home row is in `WORK` in `src/components/HomeContent.tsx`.
 - **Stack / repos** — `stack`, `repos` (each repo becomes a `SoftwareSourceCode` node; keep language and licence accurate).
 - **Description** — `summary`, `cardDescription`, `metaDescription`. Keep the `disclaimer` unchanged.
-- **Public demo URL** — none exists yet (repos say "no deploy, no hosting"). When one does, add it to the page's hero buttons and project links.
+- **Public demo URL** — none exists yet (repos say "no deploy, no hosting"). When one does, add it to the `Demo` fact in the case study's title block and to the Sources list.
 - **Screenshots** — only real screenshots; put them in `public/projects/mrt3d-sim/`, render with `next/image` and descriptive `alt`, and add `image` to the CreativeWork node.
 - **Identity links** — `SITE` in `src/lib/site.ts`.
 
 ## Changelog
+
+### v4.0.0
+- **Redesign: The Printed Timetable** (Impeccable critique → concept roll → finish review). Ruled work table instead of cards; paper-and-ink day/night editions; signal red only for current items; case studies with title block, sticky contents and route-strip architecture diagrams.
+- **Removed** status pills, pulsing availability dots, count-up stat tiles (rendered `0` in static HTML), skill percentage bars, eyebrow labels, keyboard shortcuts, scroll-to-top button, Framer Motion dependency. Home page is now a server component (only the theme toggle hydrates).
+- **Facts corrected** — `/mrt` reframed as MRT Station Dashboard, an independent project (not contract work); stack and RBAC details fixed against the repo README; not-official disclaimer added. PT MRT Jakarta experience entry no longer claims the dashboard's metrics.
+- **A11y** — every text tone ≥ 4.5:1 in both editions; one h1 per page with h2 sections; 40px theme-toggle target; mobile tables restack with labels.
 
 ### v3.0.0
 - **Hybrid architecture** — `/mrt` extracted to dedicated Next.js route; home now scrolls only Home · About · Projects
