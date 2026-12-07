@@ -217,7 +217,7 @@ Square. The radius ceiling is 2px, used only on the focus outline; boxes such as
 - "Tools I work with" is a three-column timetable (Area · At work · Independent and academic projects). It states where a tool was used instead of how well; empty cells show a dash and are dropped when the table restacks on mobile. No logos, levels or percentages.
 
 ### Favicon
-- A flat `dp` ligature: one shared stem, the d bowl low-left and the p bowl high-right, paper strokes on an ink tile (`src/app/icon.svg`, `favicon.ico`, `apple-icon.png`). Simplified from the owner's ribbon monogram; no red, no gradient.
+- The approved "Ink Monogram": two separate geometric letterforms, d and p, with square stroke caps, in paper `#f4f0e8` on an ink tile `#171717` (rx 12 on a 100 grid, glyph scaled 0.75 for padding). `src/app/icon.svg` is the source; `favicon.ico` (16/32/48) and `apple-icon.png` (180) are rendered from it. Use the SVG verbatim; never redraw, merge the letters, add red, a gradient or a shadow.
 
 ### Notice (disclaimer)
 - Hairline border, press-tint ground, 14px 16px padding, 15px ink text, capped at the measure, square corners. Carries the mandatory not-an-official-product disclaimers on both MRT case studies.

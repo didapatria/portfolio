@@ -114,7 +114,7 @@ Edit `src/data/mrt3dSim.ts` — the home table row, case study, metadata, JSON-L
 - **Tools I work with** is a ruled table separating tools used at work from those used in independent and academic projects; adds Go, Gin, RabbitMQ, WebSocket, Three.js, React Three Fiber, Astro and others, each verified against a public repo.
 - **Ruas** links both repositories (frontend and backend) instead of one ambiguous title link.
 - **Location** is now Central Jakarta (site config, metadata, OG card, JSON-LD `homeLocation` at city level). Alturian Group's South Jakarta office is unchanged.
-- **Favicon**: a flat `dp` ligature (`src/app/icon.svg`, `favicon.ico`, `apple-icon.png`) simplified from the owner's ribbon monogram; the 5 MB `public/didapatria.svg` is removed.
+- **Favicon**: the approved Ink Monogram (`src/app/icon.svg`, with `favicon.ico` and `apple-icon.png` rendered from it); the 5 MB `public/didapatria.svg` is removed.
 - **Disclaimers** on the work table are timetable footnotes with the exact mandatory wording.
 - **Mobile hero**: identity line under the name, shorter lead.
 - Removed the unused `NEXT_PUBLIC_BUILD_*` env values; added `.env.example`.
