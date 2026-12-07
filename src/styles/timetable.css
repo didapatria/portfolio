@@ -40,6 +40,8 @@
 .masthead h1 { margin: 0 0 20px; }
 .masthead .t-lead { margin: 0 0 16px; max-width: 58ch; color: var(--ink-2); }
 .masthead .t-lead strong { color: var(--ink); font-weight: 600; }
+.masthead-role { margin: 0 0 12px; max-width: 40ch; font-size: clamp(19px, 1.8vw, 23px); font-weight: 500; line-height: 1.35; letter-spacing: -0.012em; color: var(--ink); text-wrap: balance; }
+.masthead-role strong { font-weight: 650; }
 .contact-line { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
 
 /* ── Sections ─────────────────────────────────── */
@@ -84,6 +86,18 @@
 .tt ul { margin: 8px 0 0; padding-left: 18px; list-style: disc; color: var(--ink-2); }
 .tt li { margin: 2px 0; }
 
+.tt .fn { font-size: 11px; line-height: 0; margin-left: 2px; }
+.tt .fn a { padding: 0 2px; color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 2px; }
+.tt .fn a:hover { color: var(--ink); text-decoration-color: currentColor; }
+.tt .row-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 8px; }
+.tt .row-links .link { color: var(--ink); }
+.tt-notes { list-style: none; margin: 14px 0 0; padding: 0; max-width: 92ch; }
+.tt-notes li { display: grid; grid-template-columns: 24px 1fr; padding: 3px 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); scroll-margin-top: 80px; }
+.tt-notes li:target { background: var(--tint); }
+.tt.skills tbody th { vertical-align: top; width: 18%; padding: 14px 20px 14px 0; border-bottom: 1px solid var(--hairline); font-size: 15px; font-weight: 600; color: var(--ink); }
+.tt.skills td { width: 41%; padding-top: 14px; padding-bottom: 14px; }
+.tt .nil { color: var(--ink-3); }
+
 @media (max-width: 760px) {
   .tt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .tt, .tt tbody, .tt tr, .tt td { display: block; width: auto; }
@@ -93,6 +107,9 @@
     content: attr(data-label) " · "; color: var(--ink-3); font-size: 13px;
   }
   .tt .when { order: -1; }
+  .tt.skills tbody th { display: block; width: auto; border: 0; padding: 0 0 2px; }
+  .tt.skills td { width: auto; padding: 2px 0; }
+  .tt td:has(.nil) { display: none; }
 }
 
 /* ── Definition lists ─────────────────────────── */

@@ -12,15 +12,22 @@ type WorkRow = {
   stack: string;
   status: string;
   current?: boolean;
-  extra?: { label: string; href: string };
+  links?: { label: string; href: string }[];
+  footnote?: number;
 };
+
+const FOOTNOTES = [
+  { id: 'note-mrt3d', text: MRT3D_SIM.disclaimer },
+  { id: 'note-msd', text: 'MRT Station Dashboard is an independent personal project and is not an official product of PT MRT Jakarta (Perseroda). It was built independently of my contract role there.' },
+];
 
 const WORK: WorkRow[] = [
   {
     period: 'Nov 2026 – now',
     title: MRT3D_SIM.name,
     href: MRT3D_SIM.path,
-    note: 'Browser-based 3D simulation of an MRT Jakarta station with a synchronized operations dashboard. Concept/demo, not an official PT MRT Jakarta product; all operational data is simulated.',
+    note: 'Browser-based 3D simulation of an MRT Jakarta station with a synchronized operations dashboard, built as a concept/demo.',
+    footnote: 1,
     provenance: 'Independent',
     stack: 'Go, Gin, RabbitMQ, PostgreSQL, React Three Fiber',
     status: 'In development',
@@ -39,7 +46,8 @@ const WORK: WorkRow[] = [
     period: 'Apr – May 2026',
     title: 'MRT Station Dashboard',
     href: '/mrt',
-    note: 'Full-stack station operations dashboard: 15 pages, incident lifecycle over SSE, RBAC, 127 Playwright E2E tests. Independent project, not an official PT MRT Jakarta product.',
+    note: 'Full-stack station operations dashboard: 15 pages, incident lifecycle over SSE, RBAC, 127 Playwright E2E tests.',
+    footnote: 2,
     provenance: 'Independent',
     stack: 'React 19, Vite, Express, Prisma, PostgreSQL',
     status: 'Live',
@@ -55,12 +63,14 @@ const WORK: WorkRow[] = [
   {
     period: 'Feb – Nov 2023',
     title: 'Ruas',
-    href: 'https://github.com/didapatria/fe_ruas_client',
-    note: 'Online exam monitoring with ML-based proctoring: face and gaze tracking with TensorFlow.',
+    note: 'Online exam monitoring system with ML-based proctoring: in-browser face detection with TensorFlow.js, and a Flask service running TensorFlow and OpenCV models.',
     provenance: 'Academic (thesis)',
-    stack: 'React, Redux Toolkit, Python Flask, TensorFlow',
+    stack: 'React, Redux Toolkit, Tailwind CSS, Flask, TensorFlow',
     status: 'Source',
-    extra: { label: 'Backend source', href: 'https://github.com/didapatria/be_ruas_server' },
+    links: [
+      { label: 'Frontend repository', href: 'https://github.com/didapatria/fe_ruas_client' },
+      { label: 'Backend repository', href: 'https://github.com/didapatria/be_ruas_server' },
+    ],
   },
 ];
 
@@ -115,12 +125,18 @@ const EDUCATION = [
   { period: 'Feb – Jul 2022', org: 'Binar Academy', detail: 'Independent Study, Front-End JavaScript · Final score: Very Good · React.js, Tailwind CSS, Redux' },
 ];
 
+// work = used in employment; side = independent and academic projects, verified in public repos.
 const SKILLS = [
-  { label: 'Frontend', items: 'React 19, Next.js, Angular, Vue.js, TypeScript, JavaScript, Redux, Tailwind CSS, Material UI, Framer Motion' },
-  { label: 'Backend', items: 'Node.js, Express.js, Laravel, PHP, REST APIs, Prisma ORM' },
-  { label: 'Infrastructure', items: 'Docker, GitHub Actions, Fly.io, Vercel, Supabase, PostgreSQL, MySQL' },
-  { label: 'Testing', items: 'Playwright, Vitest, React Testing Library, Supertest' },
-  { label: 'Mobile', items: 'Ionic Framework' },
+  { area: 'Languages', work: 'JavaScript, TypeScript, PHP, SQL', side: 'Go, Python' },
+  { area: 'Frontend', work: 'React, Vue.js, Angular, Redux, Material UI, Tailwind CSS', side: 'Next.js, Astro, Vite, Zustand, TanStack Query, React Hook Form' },
+  { area: 'Backend and APIs', work: 'Node.js, Express.js, Laravel, REST APIs, scheduled jobs and background workers', side: 'Go, Gin, Flask, WebSocket, server-sent events, OpenAPI and AsyncAPI contracts' },
+  { area: 'Data and messaging', work: 'PostgreSQL, MySQL', side: 'Prisma ORM, RabbitMQ, event-driven services' },
+  { area: '3D, maps and charts', work: '', side: 'Three.js, React Three Fiber, Drei, Blender (scripted assets), Leaflet, Mapbox GL JS, Apache ECharts' },
+  { area: 'Mobile', work: 'Ionic Framework', side: '' },
+  { area: 'Testing and validation', work: '', side: 'Vitest, React Testing Library, Playwright, Supertest, Go testing, Zod, Mock Service Worker' },
+  { area: 'Delivery and tooling', work: 'Git, GitHub, Postman, Figma', side: 'Docker, Docker Compose, GitHub Actions, Git LFS, Vercel, Fly.io, Supabase' },
+  { area: 'Machine learning', work: '', side: 'TensorFlow, TensorFlow.js, OpenCV (thesis)' },
+  { area: 'AI-assisted workflow', work: '', side: 'Claude Code for development, Tripo3D for 3D asset generation' },
 ];
 
 const CERTS = [
@@ -155,9 +171,12 @@ export function HomeContent() {
     <main id="main" className="page">
       <section className="masthead" aria-labelledby="name">
         <h1 id="name" className="t-display">Adinda Fadhil Patria</h1>
+        <p className="masthead-role">
+          Fullstack engineer in Central Jakarta, known online as <strong>{SITE.handle}</strong>.
+        </p>
         <p className="t-lead">
-          Fullstack engineer in South Jakarta, known online as <strong>{SITE.handle}</strong>. Software Engineer (contract)
-          at PT MRT Jakarta; before that, two years on retail systems at Alturian Group. Currently building{' '}
+          Software Engineer (contract) at PT MRT Jakarta; before that, two years on retail systems at Alturian Group.
+          Currently building{' '}
           <Link href={MRT3D_SIM.path} className="link" style={{ color: 'var(--ink)' }}>{MRT3D_SIM.name}</Link>, an
           independent 3D station simulation.
         </p>
@@ -187,9 +206,18 @@ export function HomeContent() {
                 <td className="when t-figure" data-label="Period">{row.period}</td>
                 <td className="what" data-label="Project">
                   <ProjectTitle row={row} />
-                  <span className="note">{row.note}</span>
-                  {row.extra && (
-                    <span className="note"><a href={row.extra.href} className="link" target="_blank" rel="noopener noreferrer">{row.extra.label}</a></span>
+                  <span className="note">
+                    {row.note}
+                    {row.footnote && (
+                      <sup className="fn"><a href={`#${FOOTNOTES[row.footnote - 1].id}`} aria-label={`Note ${row.footnote}`}>{row.footnote}</a></sup>
+                    )}
+                  </span>
+                  {row.links && (
+                    <span className="note row-links">
+                      {row.links.map((l) => (
+                        <a key={l.href} href={l.href} className="link" target="_blank" rel="noopener noreferrer">{l.label}</a>
+                      ))}
+                    </span>
                   )}
                 </td>
                 <td data-label="Provenance">{row.provenance}</td>
@@ -199,6 +227,11 @@ export function HomeContent() {
             ))}
           </tbody>
         </table>
+        <ol className="tt-notes" aria-label="Notes">
+          {FOOTNOTES.map((n, i) => (
+            <li key={n.id} id={n.id}><span className="t-figure">{i + 1}</span><span>{n.text}</span></li>
+          ))}
+        </ol>
       </section>
 
       <section id="experience" className="section" aria-labelledby="experience-title">
@@ -232,14 +265,21 @@ export function HomeContent() {
 
       <section id="skills" className="section minor" aria-labelledby="skills-title">
         <SectionHead id="skills-title" title="Tools I work with" minor />
-        <dl className="dl-grid">
-          {SKILLS.map((s) => (
-            <div key={s.label} style={{ display: 'contents' }}>
-              <dt>{s.label}</dt>
-              <dd>{s.items}</dd>
-            </div>
-          ))}
-        </dl>
+        <table className="tt skills">
+          <caption className="sr-only">Technologies used at work and in independent and academic projects</caption>
+          <thead>
+            <tr><th scope="col">Area</th><th scope="col">At work</th><th scope="col">Independent and academic projects</th></tr>
+          </thead>
+          <tbody>
+            {SKILLS.map((s) => (
+              <tr key={s.area}>
+                <th scope="row" className="what">{s.area}</th>
+                <td data-label="At work">{s.work || <span className="nil"><span aria-hidden="true">—</span><span className="sr-only">None</span></span>}</td>
+                <td data-label="Projects">{s.side || <span className="nil"><span aria-hidden="true">—</span><span className="sr-only">None</span></span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </section>
 
       <section id="education" className="section minor" aria-labelledby="education-title">
