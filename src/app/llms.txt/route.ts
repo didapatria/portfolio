@@ -12,7 +12,7 @@ export function GET() {
 
 - [Portfolio home](${absoluteUrl('/')}): experience, skills and projects
 - [${MRT3D_SIM.name}](${MRT3D_SIM.url}): ${MRT3D_SIM.subtitle}
-- [MRT Jakarta Dashboard case study](${absoluteUrl('/mrt')}): contract work for PT MRT Jakarta
+- [MRT Station Dashboard case study](${absoluteUrl('/mrt')}): independent full-stack station operations dashboard (not an official PT MRT Jakarta product)
 
 ## Profiles
 

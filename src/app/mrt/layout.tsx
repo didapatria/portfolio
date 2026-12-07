@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { BASE_OPEN_GRAPH } from '@/lib/site';
 
-const TITLE = 'MRT Jakarta Dashboard — Case Study';
-const DESCRIPTION = 'Case study: a full-stack station operations platform built on contract for PT MRT Jakarta — real-time SSE, incident management, RBAC and 127 Playwright E2E tests.';
+const TITLE = 'MRT Station Dashboard — Case Study';
+const DESCRIPTION = 'Case study of MRT Station Dashboard, an independent full-stack station operations dashboard by Adinda Fadhil Patria (didapatria): real-time SSE incidents, RBAC and 127 Playwright E2E tests. Not an official PT MRT Jakarta product.';
 
 export const metadata: Metadata = {
   title: TITLE,
