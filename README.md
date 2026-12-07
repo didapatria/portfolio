@@ -50,7 +50,7 @@ npm run lint
 
 ## Environment
 
-Copy `.env.example` to `.env.local` and fill in values:
+The site builds with no environment variables. The only optional one is listed in `.env.example`:
 
 ```bash
 cp .env.example .env.local
@@ -58,18 +58,11 @@ cp .env.example .env.local
 
 | Variable | Description |
 |---|---|
-| `NEXT_PUBLIC_BUILD_SHA` | Git commit SHA — set in Vercel project settings as `$VERCEL_GIT_COMMIT_SHA` |
-| `NEXT_PUBLIC_BUILD_DATE` | Deploy date YYYY-MM-DD (auto-set by `next.config.ts` at build time) |
-| `GOOGLE_SITE_VERIFICATION` | Optional. Google Search Console HTML-tag token; emits `<meta name="google-site-verification">` when set. Builds fine without it. |
+| `GOOGLE_SITE_VERIFICATION` | Optional. Google Search Console HTML-tag token; emits `<meta name="google-site-verification">` when set. Set it in Vercel → Environment Variables for production. |
 
 ## Deploy
 
-Push to `main` — Vercel auto-deploys via GitHub connection.
-
-In Vercel project settings → Environment Variables, add:
-```
-NEXT_PUBLIC_BUILD_SHA = $VERCEL_GIT_COMMIT_SHA
-```
+Push to `main`; Vercel deploys through the GitHub integration.
 
 ## SEO & structured data
 
@@ -116,6 +109,15 @@ Edit `src/data/mrt3dSim.ts` — the home table row, case study, metadata, JSON-L
 - **Identity links** — `SITE` in `src/lib/site.ts`.
 
 ## Changelog
+
+### v4.1.0
+- **Tools I work with** is a ruled table separating tools used at work from those used in independent and academic projects; adds Go, Gin, RabbitMQ, WebSocket, Three.js, React Three Fiber, Astro and others, each verified against a public repo.
+- **Ruas** links both repositories (frontend and backend) instead of one ambiguous title link.
+- **Location** is now Central Jakarta (site config, metadata, OG card, JSON-LD `homeLocation` at city level). Alturian Group's South Jakarta office is unchanged.
+- **Favicon**: a flat `dp` ligature (`src/app/icon.svg`, `favicon.ico`, `apple-icon.png`) simplified from the owner's ribbon monogram; the 5 MB `public/didapatria.svg` is removed.
+- **Disclaimers** on the work table are timetable footnotes with the exact mandatory wording.
+- **Mobile hero**: identity line under the name, shorter lead.
+- Removed the unused `NEXT_PUBLIC_BUILD_*` env values; added `.env.example`.
 
 ### v4.0.0
 - **Redesign: The Printed Timetable** (Impeccable critique → concept roll → finish review). Ruled work table instead of cards; paper-and-ink day/night editions; signal red only for current items; case studies with title block, sticky contents and route-strip architecture diagrams.

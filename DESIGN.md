@@ -168,7 +168,7 @@ Paper and ink with two greys and one signal red; the night edition is the same r
 
 ## Layout
 
-A single centred column (max 1240px) with a fluid gutter of clamp(20px, 4vw, 48px). The home page reads top to bottom: masthead (name, two-line lead, contact line), then ruled sections (Selected work, Experience, Skills, Education, Certifications), each a section head followed by a full-width timetable or definition grid. Sections are spaced 56px apart; rows pad 16px vertically, 20px between columns.
+A single centred column (max 1240px) with a fluid gutter of clamp(20px, 4vw, 48px). The home page reads top to bottom: masthead (name, identity line, short lead, contact line), then ruled sections (Selected work, Experience, Skills, Education, Certifications), each a section head followed by a full-width timetable or definition grid. Sections are spaced 56px apart; rows pad 16px vertically, 20px between columns.
 
 Case studies use a two-column grid: a sticky 200px "On this page" rail (top 76px) beside a body capped at 760px, gap clamp(32px, 5vw, 72px). The body opens with a title block (facts as a definition grid under a heavy rule), then sections 48px apart.
 
@@ -209,6 +209,15 @@ Square. The radius ceiling is 2px, used only on the focus outline; boxes such as
 
 ### Definition Grid / Title Block
 - Two columns, minmax(120px, 200px) term and value, each pair separated by a hairline; terms semibold ink, values ink-2. As a case-study title block it opens with a 3px ink rule.
+
+### Footnotes
+- Under a timetable, an `ol.tt-notes` of 14px ink-2 notes with the number in the figure style. A row points to its note with a small superscript number link. Carries the mandatory not-an-official-product disclaimers on the home work table, verbatim; never shortened.
+
+### Skills table
+- "Tools I work with" is a three-column timetable (Area · At work · Independent and academic projects). It states where a tool was used instead of how well; empty cells show a dash and are dropped when the table restacks on mobile. No logos, levels or percentages.
+
+### Favicon
+- A flat `dp` ligature: one shared stem, the d bowl low-left and the p bowl high-right, paper strokes on an ink tile (`src/app/icon.svg`, `favicon.ico`, `apple-icon.png`). Simplified from the owner's ribbon monogram; no red, no gradient.
 
 ### Notice (disclaimer)
 - Hairline border, press-tint ground, 14px 16px padding, 15px ink text, capped at the measure, square corners. Carries the mandatory not-an-official-product disclaimers on both MRT case studies.
