@@ -2,8 +2,6 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
-import { ScrollToTop } from '@/components/ScrollToTop';
-import { KeyboardShortcuts } from '@/components/KeyboardShortcuts';
 import { JsonLd } from '@/components/JsonLd';
 import { SITE, BASE_OPEN_GRAPH, PERSON_NODE, WEBSITE_NODE } from '@/lib/site';
 import './globals.css';
@@ -52,7 +50,7 @@ export const metadata: Metadata = {
     : undefined,
 };
 
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');var p=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.classList.add(t==='light'||t==='dark'?t:p);}catch(e){}})();`;
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');var p=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.classList.add(t==='light'||t==='dark'?t:p);}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -66,8 +64,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Navbar />
         {children}
         <Footer />
-        <ScrollToTop />
-        <KeyboardShortcuts />
       </body>
     </html>
   );

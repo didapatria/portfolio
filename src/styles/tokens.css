@@ -1,155 +1,86 @@
-/* ── DARK (default) ───────────────────────────── */
+/* Timetable world. Day edition is the base; .dark is the night edition. */
 :root {
-  --bg:            #09090b;
-  --card:          #111113;
-  --surface-0:     #0d0d0f;
-  --border:        #27272a;
-  --border-subtle: #1f1f23;
-  --fg-1:          #fafafa;
-  --fg-2:          #a1a1aa;
-  --fg-3:          #71717a;
-  --fg-4:          #3f3f46;
-  --primary:       #3b82f6;
-  --primary-tint:  rgba(59,130,246,0.08);
-  --green:         #22c55e;
-  --amber:         #f59e0b;
-  --red:           #ef4444;
+  --paper:    #f6f6f3;
+  --tint:     #ebebe6;
+  --ink:      #141414;
+  --ink-2:    #45453f;
+  --ink-3:    #66665f;
+  --hairline: #d3d3cc;
+  --rule:     var(--ink);
+  --signal:   #b8301c;
+  --focus:    #b8301c;
 
-  --font-sans: 'Geist', sans-serif;
-  --font-mono: 'Geist Mono', monospace;
+  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
 
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 12px;
+  --radius: 2px;
+  --dur: 120ms;
 
-  --dur-fast: 150ms;
-  --dur-base: 250ms;
+  --page-max: 1240px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --measure: 36em;
 
-  --primary-glow: rgba(59,130,246,0.4);
-  --focus-ring:   rgba(59,130,246,0.55);
+  color-scheme: light;
 }
 
-:root.light {
-  --primary-glow: rgba(37,99,235,0.35);
-  --focus-ring:   rgba(37,99,235,0.5);
+:root.dark {
+  --paper:    #121211;
+  --tint:     #1c1c1a;
+  --ink:      #ecebe6;
+  --ink-2:    #b9b8b1;
+  --ink-3:    #94938c;
+  --hairline: #34342f;
+  --signal:   #f06a4f;
+  --focus:    #f06a4f;
+
+  color-scheme: dark;
 }
 
-/* ── LIGHT (:root.light) ────────────────────── */
-:root.light {
-  --bg:            #ffffff;
-  --card:          #f4f4f5;
-  --surface-0:     #fafafa;
-  --border:        #e4e4e7;
-  --border-subtle: #f0f0f0;
-  --fg-1:          #09090b;
-  --fg-2:          #3f3f46;
-  --fg-3:          #71717a;
-  --fg-4:          #a1a1aa;
-  --primary:       #2563eb;
-  --primary-tint:  rgba(37,99,235,0.06);
-}
-
-/* ── TYPE CLASSES ────────────────────────────── */
+/* ── Type ─────────────────────────────────────── */
 .t-display {
-  font-family: var(--font-sans);
-  font-size: clamp(40px, 5.5vw, 64px);
+  font-size: clamp(44px, 7vw, 96px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+.t-title {
+  font-size: clamp(32px, 4.4vw, 56px);
   font-weight: 700;
   letter-spacing: -0.03em;
-  line-height: 1.05;
+  line-height: 1.02;
+  text-wrap: balance;
 }
-.t-heading {
-  font-family: var(--font-sans);
+.t-section {
   font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 650;
+  letter-spacing: -0.015em;
   line-height: 1.2;
 }
-.t-subheading {
-  font-family: var(--font-sans);
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-.t-body-lg {
-  font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.6;
+.t-lead {
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
 }
 .t-body {
-  font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.6;
+  text-wrap: pretty;
 }
-.t-body-sm {
-  font-family: var(--font-sans);
-  font-size: 13px;
+.t-small {
+  font-size: 14px;
   line-height: 1.5;
 }
-.t-mono {
+.t-label {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.t-figure {
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.02em;
-}
-.t-mono-sm {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-/* ── NAVBAR RESPONSIVE ───────────────────────── */
-.nav-desktop { display: flex; }
-.nav-hamburger { display: none !important; }
-.nav-available { display: inline-flex; }
-
-@media (max-width: 768px) {
-  .nav-desktop  { display: none !important; }
-  .nav-hamburger { display: flex !important; }
-  .nav-available { display: none !important; }
-}
-
-/* ── CERT ACCORDION ──────────────────────────── */
-.cert-list {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows var(--dur-base) ease;
-}
-.cert-list.open { grid-template-rows: 1fr; }
-.cert-list-inner { overflow: hidden; }
-
-/* ── SCROLL TO TOP ───────────────────────────── */
-.scroll-top-btn {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 40;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 28px;
-  padding: 0 10px;
-  background: var(--surface-0);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--fg-3);
-  cursor: pointer;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(8px);
-  transition: opacity var(--dur-base) ease, transform var(--dur-base) ease,
-    border-color var(--dur-fast) ease, color var(--dur-fast) ease;
-}
-.scroll-top-btn.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
-.scroll-top-btn:hover { border-color: rgba(37,99,235,0.4); color: var(--primary); }
-
-/* ── RESPONSIVE GRIDS ────────────────────────── */
-@media (max-width: 768px) {
-  .about-grid      { grid-template-columns: 1fr !important; }
-  .projects-two-up { grid-template-columns: 1fr !important; }
-  .mrt-entry-btns  { grid-template-columns: 1fr 1fr !important; }
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
 }
