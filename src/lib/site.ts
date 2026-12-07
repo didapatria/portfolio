@@ -5,7 +5,7 @@ export const SITE = {
   name: 'Adinda Fadhil Patria',
   handle: 'didapatria',
   jobTitle: 'Software Engineer',
-  location: 'South Jakarta, Indonesia',
+  location: 'Central Jakarta, Indonesia',
   github: 'https://github.com/didapatria',
   linkedin: 'https://www.linkedin.com/in/didapatria',
 } as const;
@@ -31,6 +31,10 @@ export const PERSON_NODE = {
   jobTitle: SITE.jobTitle,
   description: `${SITE.name}, known online as ${SITE.handle}, is a Software Engineer in ${SITE.location} building web applications, backend systems and internal platforms.`,
   url: absoluteUrl('/'),
+  homeLocation: {
+    '@type': 'Place',
+    address: { '@type': 'PostalAddress', addressLocality: 'Central Jakarta', addressRegion: 'Jakarta', addressCountry: 'ID' },
+  },
   sameAs: [SITE.github, SITE.linkedin],
 } as const;
 

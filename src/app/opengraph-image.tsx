@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Adinda Fadhil Patria (didapatria) — Fullstack Engineer, South Jakarta';
+export const alt = 'Adinda Fadhil Patria (didapatria) — Fullstack Engineer, Central Jakarta';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -12,7 +12,7 @@ export default async function OG() {
         <div style={{ display: 'flex', fontSize: 26, fontWeight: 700 }}>AFP</div>
         <div style={{ display: 'flex', flexDirection: 'column', marginTop: 'auto' }}>
           <div style={{ display: 'flex', fontSize: 104, fontWeight: 700, letterSpacing: -4, lineHeight: 1 }}>Adinda Fadhil Patria</div>
-          <div style={{ display: 'flex', fontSize: 34, color: '#45453f', marginTop: 20 }}>Fullstack Engineer · South Jakarta · didapatria</div>
+          <div style={{ display: 'flex', fontSize: 34, color: '#45453f', marginTop: 20 }}>Fullstack Engineer · Central Jakarta · didapatria</div>
         </div>
         <div style={{ display: 'flex', borderTop: '6px solid #141414', marginTop: 44, paddingTop: 18, fontSize: 24, color: '#45453f', justifyContent: 'space-between' }}>
           <span>Selected work · Experience · Case studies</span>

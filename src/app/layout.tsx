@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 });
 
 const TITLE = `${SITE.name} (${SITE.handle}) — Fullstack Engineer`;
-const DESCRIPTION = `Portfolio of ${SITE.name}, also known as ${SITE.handle}: a fullstack software engineer in South Jakarta building complete systems — enterprise platforms, web apps, and personal projects including MRT3D Sim.`;
+const DESCRIPTION = `Portfolio of ${SITE.name}, also known as ${SITE.handle}: a fullstack software engineer in Central Jakarta building complete systems — enterprise platforms, web apps, and personal projects including MRT3D Sim.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -40,10 +40,6 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: TITLE,
     description: DESCRIPTION,
-  },
-  icons: {
-    icon: '/didapatria.svg',
-    shortcut: '/didapatria.svg',
   },
   verification: process.env.GOOGLE_SITE_VERIFICATION
     ? { google: process.env.GOOGLE_SITE_VERIFICATION }
