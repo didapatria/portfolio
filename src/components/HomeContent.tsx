@@ -84,8 +84,12 @@ const EXPERIENCE: { org: string; detail: string; roles: Role[] }[] = [
       {
         period: 'May 2026 – now',
         title: 'Software Engineer (Contract)',
-        bullets: ['Building internal enterprise applications.'],
-        stack: 'React.js, Redux, Express.js, TypeScript, PostgreSQL, Material UI',
+        bullets: [
+          'Built a multi-application public engagement platform spanning a headless CMS backend, public website, admin dashboard, and community portal.',
+          'Implemented role-based access, content publishing and moderation workflows, multilingual interfaces, and validated submission forms.',
+          'Maintain and extend enterprise and public-facing applications, with contributions to automated testing, CI pipelines, and containerized builds.',
+        ],
+        stack: 'JavaScript, React.js, Redux Toolkit, RTK Query, Material UI, Node.js, Express.js, Strapi, PostgreSQL',
         current: true,
       },
     ],
@@ -125,16 +129,17 @@ const EDUCATION = [
   { period: 'Feb – Jul 2022', org: 'Binar Academy', detail: 'Independent Study, Front-End JavaScript · Final score: Very Good · React.js, Tailwind CSS, Redux' },
 ];
 
-// work = used in employment; side = independent and academic projects, verified in public repos.
+// work = current and previous employment; side = independent and academic projects, verified in public repos.
+// A tool can sit in both columns.
 const SKILLS = [
-  { area: 'Languages', work: 'JavaScript, TypeScript, PHP, SQL', side: 'Go, Python' },
-  { area: 'Frontend', work: 'React, Vue.js, Angular, Redux, Material UI, Tailwind CSS', side: 'Next.js, Astro, Vite, Zustand, TanStack Query, React Hook Form' },
-  { area: 'Backend and APIs', work: 'Node.js, Express.js, Laravel, REST APIs, scheduled jobs and background workers', side: 'Go, Gin, Flask, WebSocket, server-sent events, OpenAPI and AsyncAPI contracts' },
-  { area: 'Data and messaging', work: 'PostgreSQL, MySQL', side: 'Prisma ORM, RabbitMQ, event-driven services' },
+  { area: 'Languages', work: 'JavaScript, TypeScript, PHP, SQL', side: 'TypeScript, Go, Python' },
+  { area: 'Frontend', work: 'React, Vue.js, Angular, Redux Toolkit, RTK Query, Material UI, Vite, React Hook Form, i18next, Framer Motion, Tailwind CSS', side: 'Next.js, Astro, Vite, Zustand, TanStack Query, React Hook Form' },
+  { area: 'Backend and APIs', work: 'Node.js, Express.js, Strapi (headless CMS), Laravel, REST APIs, Nodemailer, scheduled jobs and background workers', side: 'Go, Gin, Flask, WebSocket, server-sent events, OpenAPI and AsyncAPI contracts' },
+  { area: 'Data and messaging', work: 'PostgreSQL, MySQL, Sequelize, RabbitMQ (maintaining existing consumers)', side: 'Prisma ORM, RabbitMQ, event-driven services' },
   { area: '3D, maps and charts', work: '', side: 'Three.js, React Three Fiber, Drei, Blender (scripted assets), Leaflet, Mapbox GL JS, Apache ECharts' },
   { area: 'Mobile', work: 'Ionic Framework', side: '' },
-  { area: 'Testing and validation', work: '', side: 'Vitest, React Testing Library, Playwright, Supertest, Go testing, Zod, Mock Service Worker' },
-  { area: 'Delivery and tooling', work: 'Git, GitHub, Postman, Figma', side: 'Docker, Docker Compose, GitHub Actions, Git LFS, Vercel, Fly.io, Supabase' },
+  { area: 'Testing and validation', work: 'Vitest, Testing Library, Supertest, Zod; contributions to Playwright and Lighthouse CI workflows', side: 'Vitest, React Testing Library, Playwright, Supertest, Go testing, Zod, Mock Service Worker' },
+  { area: 'Delivery and tooling', work: 'Git, GitHub, GitLab CI, Docker, Docker Compose, Nginx, ESLint, Prettier, Husky, OpenAPI and Swagger, Postman, Figma', side: 'Docker, Docker Compose, GitHub Actions, Git LFS, Vercel, Fly.io, Supabase' },
   { area: 'Machine learning', work: '', side: 'TensorFlow, TensorFlow.js, OpenCV (thesis)' },
   { area: 'AI-assisted workflow', work: '', side: 'Claude Code for development, Tripo3D for 3D asset generation' },
 ];
@@ -172,11 +177,11 @@ export function HomeContent() {
       <section className="masthead" aria-labelledby="name">
         <h1 id="name" className="t-display">Adinda Fadhil Patria</h1>
         <p className="masthead-role">
-          Fullstack engineer in Central Jakarta, known online as <strong>{SITE.handle}</strong>.
+          {SITE.role} in Central Jakarta, known online as <strong>{SITE.handle}</strong>.
         </p>
         <p className="t-lead">
-          Software Engineer (contract) at PT MRT Jakarta; before that, two years on retail systems at Alturian Group.
-          Currently building{' '}
+          Software Engineer (contract) at PT MRT Jakarta, working across React frontends, Node.js backends and headless
+          CMS platforms; before that, two years on retail systems at Alturian Group. Currently building{' '}
           <Link href={MRT3D_SIM.path} className="link" style={{ color: 'var(--ink)' }}>{MRT3D_SIM.name}</Link>, an
           independent 3D station simulation.
         </p>
@@ -264,7 +269,7 @@ export function HomeContent() {
       </section>
 
       <section id="skills" className="section minor" aria-labelledby="skills-title">
-        <SectionHead id="skills-title" title="Tools I work with" minor />
+        <SectionHead id="skills-title" title="Tools I work with" aside="At work covers current and previous employment" minor />
         <table className="tt skills">
           <caption className="sr-only">Technologies used at work and in independent and academic projects</caption>
           <thead>
