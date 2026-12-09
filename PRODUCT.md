@@ -31,10 +31,10 @@ Credibility comes from verifiable work, not adjectives: an independent full-stac
 
 ## Capabilities and Constraints
 
-- Three MRT-related things must never be confused: the owner's contract role at PT MRT Jakarta (internal enterprise apps, details not public), MRT Station Dashboard (independent full-stack project, public repo `didapatria/mrt-station-dashboard`), and MRT3D Sim (independent concept/demo). Neither project is an official PT MRT Jakarta product, and each says so.
+- Three MRT-related things must never be confused: the owner's contract role at PT MRT Jakarta (enterprise and public-facing applications, a multi-application public engagement platform; described only in generic, sanitized terms, JavaScript not TypeScript), MRT Station Dashboard (independent full-stack project, public repo `didapatria/mrt-station-dashboard`), and MRT3D Sim (independent concept/demo). Neither project is an official PT MRT Jakarta product, and each says so.
 - MRT3D Sim disclaimer is mandatory wherever the project is presented: "MRT3D Sim is an independent personal concept/demo project and is not an official product of PT MRT Jakarta (Perseroda). All operational data is simulated."
 - MRT3D Sim facts come only from public READMEs in https://github.com/mrt3d-sim. It has no public hosted demo and no published screenshots.
-- Professional title shown on the site is "Fullstack Engineer"; current job title is "Software Engineer (Contract)". Do not change either without the owner.
+- Professional positioning shown on the site is "Full-stack Software Engineer" (`SITE.role`); current job title is "Software Engineer (Contract)". Do not change either without the owner.
 
 ## Brand Commitments
 

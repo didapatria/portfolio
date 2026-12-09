@@ -5,6 +5,7 @@ export const SITE = {
   name: 'Adinda Fadhil Patria',
   handle: 'didapatria',
   jobTitle: 'Software Engineer',
+  role: 'Full-stack Software Engineer',
   location: 'Central Jakarta, Indonesia',
   github: 'https://github.com/didapatria',
   linkedin: 'https://www.linkedin.com/in/didapatria',
@@ -29,8 +30,9 @@ export const PERSON_NODE = {
   name: SITE.name,
   alternateName: [SITE.handle, 'Dida'],
   jobTitle: SITE.jobTitle,
-  description: `${SITE.name}, known online as ${SITE.handle}, is a Software Engineer in ${SITE.location} building web applications, backend systems and internal platforms.`,
+  description: `${SITE.name}, known online as ${SITE.handle}, is a ${SITE.role} in ${SITE.location}, working across React frontends, Node.js backends, headless CMS platforms and enterprise applications.`,
   url: absoluteUrl('/'),
+  worksFor: { '@type': 'Organization', name: 'PT MRT Jakarta (Perseroda)' },
   homeLocation: {
     '@type': 'Place',
     address: { '@type': 'PostalAddress', addressLocality: 'Central Jakarta', addressRegion: 'Jakarta', addressCountry: 'ID' },

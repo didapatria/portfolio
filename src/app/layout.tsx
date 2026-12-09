@@ -18,8 +18,8 @@ const geistMono = Geist_Mono({
   display: 'swap',
 });
 
-const TITLE = `${SITE.name} (${SITE.handle}) — Fullstack Engineer`;
-const DESCRIPTION = `Portfolio of ${SITE.name}, also known as ${SITE.handle}: a fullstack software engineer in Central Jakarta building complete systems — enterprise platforms, web apps, and personal projects including MRT3D Sim.`;
+const TITLE = `${SITE.name} (${SITE.handle}) — ${SITE.role}`;
+const DESCRIPTION = `Software engineering portfolio of ${SITE.name} (${SITE.handle}), a ${SITE.role} working across enterprise applications, React frontends, Node.js backends, headless CMS platforms, and independent projects including MRT3D Sim.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),

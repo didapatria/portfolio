@@ -6,7 +6,9 @@ export const dynamic = 'force-static';
 export function GET() {
   const body = `# ${SITE.name} (${SITE.handle})
 
-> Portfolio of ${SITE.name}, known online as ${SITE.handle}: a ${SITE.jobTitle} based in ${SITE.location}.
+> Portfolio of ${SITE.name}, known online as ${SITE.handle}: a ${SITE.role} based in ${SITE.location}.
+
+Currently Software Engineer (Contract) at PT MRT Jakarta, building and maintaining enterprise and public-facing applications with JavaScript, React, Node.js, Express.js, Strapi and PostgreSQL. Previously two years on retail systems at Alturian Group. Outside work: Go, distributed systems and browser-based 3D simulation through ${MRT3D_SIM.name}.
 
 ## Pages
 
