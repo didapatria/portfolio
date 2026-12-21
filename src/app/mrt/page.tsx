@@ -13,22 +13,22 @@ const TOC = [
 ];
 
 const ROUTE = [
-  { stop: 'Browser app', via: 'React 19 + Vite · Vercel', does: 'Fifteen pages; TanStack Query for server state, Zustand for client state, Leaflet for the station map.' },
-  { stop: 'API', via: 'Express + Prisma · Fly.io', does: 'JWT and Google OAuth, Spatie-style RBAC, incident lifecycle, and a Server-Sent Events stream back to every open dashboard.' },
-  { stop: 'PostgreSQL', via: 'Supabase', does: 'Stations, schedules, users, roles and permissions, incidents.', terminus: true },
+  { stop: 'Browser app', via: 'React 19 + Vite', does: 'Fifteen pages; TanStack Query for server state, Zustand for client state, Leaflet for the station map.' },
+  { stop: 'API', via: 'Express + Prisma', does: 'JWT and Google OAuth, Spatie-style RBAC, incident lifecycle, and a Server-Sent Events stream back to every open dashboard.' },
+  { stop: 'PostgreSQL', does: 'Stations, schedules, users, roles and permissions, incidents.', terminus: true },
 ];
 
 const CHALLENGES = [
   {
     title: 'SSE reconnection',
     problem: 'Server-Sent Events drop silently when the server restarts or a connection times out, so a dashboard can show stale data without the operator knowing.',
-    solution: 'Automatic exponential-backoff reconnection on the client with a visible connection-state indicator. The API sends a heartbeat every 15 seconds; the client treats more than 20 seconds of silence as a disconnect and reconnects.',
+    solution: 'Automatic exponential-backoff reconnection on the client (1 second, doubling to a 30-second cap) with a visible connection-state indicator. The API sends a heartbeat every 30 seconds to keep idle connections open.',
     outcome: 'Connection health is always visible, and the client recovers on its own.',
   },
   {
     title: 'Role-based access per component',
     problem: 'Roles needed different views and actions across the same pages: not just route guards, but per-button and per-panel checks.',
-    solution: "RBAC modelled on Laravel Spatie's five-table schema (roles, permissions, model_has_roles, model_has_permissions, role_has_permissions) in PostgreSQL via Prisma. GET /api/permissions/me returns the user's permissions on login; the React app keeps them in Zustand and renders actions, fields and panels from them, with no hard-coded frontend config.",
+    solution: "RBAC modelled on Laravel Spatie's five-table schema (roles, permissions, model_has_roles, model_has_permissions, role_has_permissions) in PostgreSQL via Prisma. GET /api/permissions/me returns the user's permissions on login; the React app keeps them in Zustand and renders actions, fields and panels from them, with no hard-coded frontend config. The API itself guards writes by role.",
     outcome: 'A new permission is a seed change on the API; the interface follows.',
   },
   {
@@ -43,19 +43,17 @@ export default function MrtPage() {
   return (
     <CaseStudy
       title="MRT Station Dashboard"
-      lead="A full-stack web application for managing MRT Jakarta stations and train schedules, built end to end as an independent project."
+      lead="A full-stack web application for managing MRT Jakarta stations and train schedules, built end to end as an independent project. Concept/demo with simulated data."
       toc={TOC}
       facts={[
         { label: 'Provenance', value: <>Independent personal project by <Link href="/" className="link">{SITE.name}</Link> ({SITE.handle})</> },
         { label: 'Period', value: <span className="t-figure">Apr – May 2026</span> },
-        { label: 'Status', value: <>Live · <span className="t-figure">v2.18.0</span> · <span className="t-figure">298</span> commits</> },
+        { label: 'Status', value: <>Source and test report; the hosted demo is offline · <span className="t-figure">v2.18.0</span></> },
         { label: 'Built with', value: 'React 19, TypeScript, Vite, Tailwind CSS, shadcn/ui, Zustand, TanStack Query, Leaflet, Express, Prisma, PostgreSQL, Playwright, Docker' },
         {
           label: 'Links',
           value: (
             <>
-              <ExternalLink href="https://mrt-station-dashboard.vercel.app">Live dashboard</ExternalLink> ·{' '}
-              <ExternalLink href="https://mrt-station-backend.fly.dev/api/docs">API docs</ExternalLink> ·{' '}
               <ExternalLink href="https://didapatria.github.io/mrt-station-dashboard">E2E report</ExternalLink> ·{' '}
               <ExternalLink href={REPO}>Source</ExternalLink>
             </>
@@ -64,8 +62,8 @@ export default function MrtPage() {
       ]}
     >
       <p className="notice">
-        MRT Station Dashboard is an independent personal project. It is not an official product of PT MRT Jakarta
-        (Perseroda) and was built independently of my contract role there.
+        Concept/demo — not an official MRT Jakarta product. All operational data is simulated. MRT Station Dashboard is an
+        independent personal project, built independently of my contract role at PT MRT Jakarta (Perseroda).
       </p>
 
       <CaseSection id="overview" title="Overview">
@@ -80,7 +78,7 @@ export default function MrtPage() {
         <RouteDiagram label="Request path from browser to database" stops={ROUTE} />
         <p className="route-note">
           Updates travel back over SSE from the API to every open dashboard. Docker for local development; GitHub Actions
-          runs lint, typecheck, unit and E2E tests, then deploys.
+          runs typecheck, unit and E2E tests.
         </p>
       </CaseSection>
 
