@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const SITE = {
-  url: 'https://didapatria.vercel.app',
+  url: 'https://didapatria.com',
   name: 'Adinda Fadhil Patria',
   handle: 'didapatria',
   jobTitle: 'Software Engineer',
