@@ -42,6 +42,9 @@
 .masthead .t-lead strong { color: var(--ink); font-weight: 600; }
 .masthead-role { margin: 0 0 12px; max-width: 40ch; font-size: clamp(19px, 1.8vw, 23px); font-weight: 500; line-height: 1.35; letter-spacing: -0.012em; color: var(--ink); text-wrap: balance; }
 .masthead-role strong { font-weight: 650; }
+.contact-link { display: inline-flex; align-items: center; gap: 8px; }
+.contact-link svg { flex-shrink: 0; }
+.contact-link:hover .link { text-decoration-color: currentColor; }
 .contact-line { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
 
 /* ── Sections ─────────────────────────────────── */
@@ -164,6 +167,11 @@
   padding: 14px 16px; margin: 20px 0 0; font-size: 15px; line-height: 1.55; color: var(--ink);
   max-width: var(--measure);
 }
+
+/* Screenshots: plain, hairline-framed, with a caption. */
+.shot { margin: 24px 0 0; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--hairline); }
+.shot figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-3); text-wrap: pretty; }
 
 /* Route diagram: a vertical strip map of how data moves. */
 .route { list-style: none; margin: 20px 0 8px; padding: 0; }

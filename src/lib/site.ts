@@ -7,6 +7,7 @@ export const SITE = {
   jobTitle: 'Software Engineer',
   role: 'Full-stack Software Engineer',
   location: 'Central Jakarta, Indonesia',
+  email: 'didapatria3@gmail.com',
   github: 'https://github.com/didapatria',
   linkedin: 'https://www.linkedin.com/in/didapatria',
 } as const;

@@ -1,8 +1,7 @@
 import Link from 'next/link';
 import { SITE } from '@/lib/site';
 import { MRT3D_SIM } from '@/data/mrt3dSim';
-
-const EMAIL = 'didapatria3@gmail.com';
+import { ContactLink } from './ContactLink';
 
 export function Footer() {
   return (
@@ -12,15 +11,15 @@ export function Footer() {
           <div>
             <h2>Contact</h2>
             <p style={{ margin: 0, fontSize: 18, fontWeight: 600 }}>
-              <a href={`mailto:${EMAIL}`} className="link">{EMAIL}</a>
+              <ContactLink to="email" />
             </p>
             <p style={{ margin: '8px 0 0', color: 'var(--ink-3)', fontSize: 15 }}>{SITE.location}</p>
           </div>
           <div>
             <h2>Profiles</h2>
             <ul>
-              <li><a href={SITE.github} className="link" rel="me noopener noreferrer" target="_blank">GitHub · {SITE.handle}</a></li>
-              <li><a href={SITE.linkedin} className="link" rel="me noopener noreferrer" target="_blank">LinkedIn · {SITE.handle}</a></li>
+              <li><ContactLink to="github" /></li>
+              <li><ContactLink to="linkedin" /></li>
             </ul>
           </div>
           <div>
