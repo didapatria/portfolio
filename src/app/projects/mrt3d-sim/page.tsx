@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { CaseStudy, CaseSection, RouteDiagram, ExternalLink } from '@/components/CaseStudy';
@@ -25,40 +26,55 @@ export const metadata: Metadata = {
 };
 
 const TOC = [
-  { id: 'problem', title: 'Why it exists' },
-  { id: 'world', title: 'One simulated world' },
-  { id: 'capabilities', title: 'What works today' },
+  { id: 'overview', title: 'What it is' },
+  { id: 'capabilities', title: 'What you can do' },
   { id: 'architecture', title: 'Architecture' },
-  { id: 'data-flow', title: 'Data flow' },
-  { id: 'stack', title: 'Technology choices' },
+  { id: 'accounts', title: 'Accounts and content' },
+  { id: 'hosting', title: 'Hosting' },
+  { id: 'built', title: 'What I built' },
+  { id: 'learned', title: 'What I learned' },
   { id: 'status', title: 'Progress' },
-  { id: 'developer', title: 'Who builds it' },
-  { id: 'links', title: 'Sources' },
+  { id: 'links', title: 'Links' },
 ];
 
 const CAPABILITIES = [
-  ['3D station', 'A React Three Fiber scene of Bundaran HI Bank Jakarta: trains on both tracks, platform crowd density, a cutaway overview and camera presets, in the browser.'],
-  ['Timetable-driven trains', 'A headless Go simulator advances a seeded world in one-simulated-second ticks at 1× to 60×, running trains to the public weekday and weekend/holiday timetable.'],
-  ['Crowds and alerts', 'Platform crowds build up at peak hours; crowding and injected incidents raise alerts in both views.'],
-  ['Inspection', 'Every train, platform and facility in the 3D view opens a popup with live stats, crowding and active alerts.'],
-  ['Operations dashboard', 'A React + Vite panel with headway, platform load, facility status and an alert feed, plus demo controls for speed, pause, time jumps and incidents.'],
-  ['Standalone mode', 'Viewer and dashboard each replay a recorded event fixture without a backend, so either runs from a fresh clone. Both are bilingual (Indonesian / English).'],
+  ['Walk the station in 3D', 'Bundaran HI from the street entrances through the ticket hall to the platforms and inside the trains, with light that follows the simulated time of day.'],
+  ['Follow the trains', 'Trains run on both tracks to the public weekday and weekend timetable. By default the simulation runs at the current time in Jakarta.'],
+  ['Click for live numbers', 'Every train, platform and facility opens its own figures and active alerts.'],
+  ['Watch from the control room', 'The dashboard shows headway, platform load, facilities and alerts. An alert links to the same escalator or lift in 3D.'],
+  ['Control the simulation', 'A signed-in operator can pause, speed up to 60×, jump to a time, and start or clear incidents. Everybody else watches live or plays a recording.'],
 ] as const;
 
 const ROUTE = [
-  { stop: 'Simulator', via: 'Go', does: 'Single owner of live state. Advances the world tick by tick and publishes snapshot and delta events.' },
-  { stop: 'RabbitMQ', via: 'topic exchange + command queue', does: 'Carries events out to the API and demo commands back to the simulator.' },
-  { stop: 'API', via: 'Go + Gin · PostgreSQL', does: 'Caches the latest snapshot, serves reference data and alert history, never owns live state.' },
-  { stop: 'WebSocket stream', via: <code style={{ fontFamily: 'var(--font-mono)', fontSize: 13 }}>/api/v1/stream</code>, does: 'Every client gets a full snapshot first, then ordered deltas with sequence numbers.' },
-  { stop: '3D viewer and operations dashboard', via: 'React Three Fiber · React + Vite', does: 'Both render the same stream, so they agree by construction.', terminus: true },
+  { stop: 'Simulator', via: 'Go', does: 'The single owner of live state. Advances the world tick by tick and publishes changes, plus a full snapshot every five seconds.' },
+  { stop: 'RabbitMQ', via: 'topic exchange and command queue', does: 'Carries events to the API and control commands back to the simulator.' },
+  { stop: 'API', via: 'Go, Gin and PostgreSQL', does: 'Keeps the latest state in memory, streams it over WebSocket, serves reference data and stores alert history.' },
+  { stop: '3D view and operations dashboard', via: 'React Three Fiber · React and Vite', does: 'Both render the same ordered stream, so they agree by construction.', terminus: true },
 ];
 
-const STATUS = [
-  ['0', 'Research, requirements, architecture, design system, repo skeletons', 'Done'],
-  ['1', 'Bundaran HI Bank Jakarta (underground terminus), milestones M1.1–M1.8', 'Done'],
-  ['2', 'Dukuh Atas BNI (interchange station)', 'Planned, parked'],
-  ['3', 'Full North–South line with drill-down into stations', 'Planned, parked'],
+const HOSTING = [
+  ['Server', 'One small VPS runs the whole system with Docker Compose.'],
+  ['Entry', 'Caddy is the only service with open ports. It handles certificates, security headers and routing; the database and the broker sit in a network with no way out.'],
+  ['Images', 'Each repository builds its own image in GitHub Actions when its main branch is green and publishes it to GHCR. Nothing is compiled on the server.'],
+  ['Updates', 'An update pulls exact image versions and dumps the database first, so it can be rolled back.'],
+  ['Backups', 'The database is dumped every night, checked and copied to Cloudflare R2.'],
 ] as const;
+
+const STATUS = [
+  ['0', 'Research, requirements, architecture and design system', 'Done'],
+  ['1', 'Bundaran HI: station, entrances, train interiors, dashboard, sign-in, CMS and hosting', 'Live'],
+  ['2', 'Dukuh Atas, the interchange station', 'Parked'],
+  ['3', 'The full North–South line', 'Parked'],
+] as const;
+
+function Shot({ file, alt, caption }: { file: string; alt: string; caption: string }) {
+  return (
+    <figure className="shot">
+      <Image src={`${MRT3D_SIM.path}/${file}`} alt={alt} width={1280} height={800} sizes="(max-width: 900px) 100vw, 760px" />
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
 
 export default function Mrt3dSimPage() {
   return (
@@ -69,37 +85,32 @@ export default function Mrt3dSimPage() {
         lead={MRT3D_SIM.subtitle}
         toc={TOC}
         facts={[
-          { label: 'Provenance', value: <>Independent personal project by <Link href="/" className="link">{SITE.name}</Link> ({SITE.handle})</> },
+          { label: 'Live', value: <ExternalLink href={MRT3D_SIM.live}>mrt3d.didapatria.com</ExternalLink> },
+          { label: 'Source', value: <><ExternalLink href={MRT3D_SIM.org}>github.com/mrt3d-sim</ExternalLink> · {MRT3D_SIM.repos.length} public repositories, MIT</> },
+          { label: 'Status', value: MRT3D_SIM.status },
           { label: 'Period', value: <span className="t-figure">{MRT3D_SIM.period}</span> },
-          { label: 'Status', value: <span style={{ color: 'var(--signal)', fontWeight: 600 }}>{MRT3D_SIM.status}</span> },
+          { label: 'Provenance', value: <>Independent personal project by <Link href="/" className="link">{SITE.name}</Link> ({SITE.handle})</> },
           { label: 'Built with', value: MRT3D_SIM.stack.join(', ') },
-          { label: 'Source', value: <><ExternalLink href={MRT3D_SIM.org}>github.com/mrt3d-sim</ExternalLink> · 7 public repositories, MIT</> },
-          { label: 'Demo', value: 'No public hosted demo yet; viewer and dashboard run locally.' },
         ]}
       >
         <p className="notice">{MRT3D_SIM.disclaimer}</p>
 
-        <CaseSection id="problem" title="Why it exists">
+        <CaseSection id="overview" title="What it is">
           <p>{MRT3D_SIM.summary}</p>
           <p>
             The engineering question behind it: how do you keep two very different views of a live system, a 3D scene and an
-            operations panel, consistent without each computing its own version of the truth? The first station modelled is
-            Bundaran HI Bank Jakarta, the underground terminus of the North–South line. Station facts and the timetable come
-            from public sources; everything operational is generated by the simulator.
+            operations panel, consistent without each computing its own version of the truth? Station facts and the timetable
+            come from public sources, with a citation for each fact. Everything operational is generated by the simulator, and
+            nothing connects to a real operator.
           </p>
+          <Shot
+            file="viewer-overview.png"
+            alt="3D view of the whole simulated station: transparent walls show the platforms, two trains, escalators and passengers, above a chart of track occupancy"
+            caption="The 3D view, playing a recording. The interface is in Indonesian here; English is one click away."
+          />
         </CaseSection>
 
-        <CaseSection id="world" title="One simulated world">
-          <ul>
-            <li><strong>Consistent by construction.</strong> One service owns live state; every view reads the same ordered stream.</li>
-            <li><strong>Contract-first.</strong> REST and event contracts (OpenAPI 3.1 and AsyncAPI) change first; consumers follow.</li>
-            <li><strong>Reproducible 3D assets.</strong> The station and its props are built by script and checked against a payload budget.</li>
-            <li><strong>Public data only.</strong> No credentials, internal systems or confidential information.</li>
-          </ul>
-        </CaseSection>
-
-        <CaseSection id="capabilities" title="What works today">
-          <p>Implemented in Phase 1, for Bundaran HI Bank Jakarta:</p>
+        <CaseSection id="capabilities" title="What you can do">
           <dl className="dl-grid">
             {CAPABILITIES.map(([k, v]) => (
               <div key={k} style={{ display: 'contents' }}>
@@ -108,17 +119,27 @@ export default function Mrt3dSimPage() {
               </div>
             ))}
           </dl>
+          <Shot
+            file="dashboard.png"
+            alt="Operations dashboard: waiting passengers, departures, punctuality and facilities at the top, a track occupancy chart, an alert for an escalator out of service, and simulation controls"
+            caption="The operations dashboard with one escalator out of service."
+          />
+          <Shot
+            file="viewer-incident.png"
+            alt="3D view of the platform: the same escalator glows red under a warning marker, and an alert names it in words"
+            caption="The same kind of incident, seen from the platform in 3D."
+          />
         </CaseSection>
 
         <CaseSection id="architecture" title="Architecture">
           <p>
-            Seven public repositories plus a private companion repo holding the shared contracts and a one-command Docker
-            Compose stack. Live data travels one way:
+            Nine public repositories, each with one main framework, and a private one for the shared contracts and the
+            deployment. Live data travels one way:
           </p>
           <RouteDiagram label="Live data path from simulator to views" stops={ROUTE} />
           <p className="route-note">
-            Commands travel back: dashboard → API → RabbitMQ → simulator, as request–reply with a two-second timeout.
-            3D assets join separately: headless Blender and Tripo3D → glTF → viewer.
+            Commands travel back from the dashboard through the API and RabbitMQ to the simulator, as request and reply with a
+            two-second timeout.
           </p>
           <h3>Repositories</h3>
           <dl className="dl-grid">
@@ -131,28 +152,67 @@ export default function Mrt3dSimPage() {
           </dl>
         </CaseSection>
 
-        <CaseSection id="data-flow" title="Data flow">
+        <CaseSection id="accounts" title="Accounts and content">
           <p>
-            The simulator publishes <code>snapshot</code> and <code>delta</code> events to a RabbitMQ topic exchange. The API
-            caches the latest snapshot, stores reference data and alert history in PostgreSQL, and streams state over WebSocket.
-            A gap in the sequence numbers or a simulator restart makes clients resync from a fresh snapshot, so no view drifts.
+            Watching needs no account. Sign-in exists only where a person can change something: the simulation controls and the
+            content admin. One Rust service, <code>auth</code>, handles it for every app. It signs short-lived tokens that the
+            API and the CMS verify themselves with its public keys, and it checks roles and permissions. There is no sign-up;
+            accounts are made by an owner or by invitation, and people can link a Google account.
           </p>
           <p>
-            Demo controls (speed, pause, time jump, day type, incidents) reach the simulator as commands. Time jumps rebuild the
-            world deterministically from the same seed.
+            The second Rust service, <code>cms</code>, holds the landing page texts in both languages. It checks every draft,
+            publishes releases that never change, and commits each one to the landing page repository. Its admin also manages
+            accounts, over gRPC to <code>auth</code>.
           </p>
+          <Shot
+            file="sign-in.png"
+            alt="Sign-in page: the project mark and a still of the station on the left, the form with a username, a password and a Google button on the right"
+            caption="Sign-in, served by the auth service."
+          />
+          <Shot
+            file="cms-editor.png"
+            alt="Content editor: Indonesian and English versions of a text side by side, with a list of the two problems that block publishing"
+            caption="The CMS editor names the problems that block publishing."
+          />
         </CaseSection>
 
-        <CaseSection id="stack" title="Technology choices">
+        <CaseSection id="hosting" title="Hosting">
+          <dl className="dl-grid">
+            {HOSTING.map(([k, v]) => (
+              <div key={k} style={{ display: 'contents' }}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </CaseSection>
+
+        <CaseSection id="built" title="What I built">
           <p>
-            Go only where the simulation and the API live; React + TypeScript on Vite for the two browser apps; static Astro
-            sites for the landing page and the API reference. 3D assets come from headless Blender scripts and Tripo3D,
-            optimized with gltf-transform. Code is MIT-licensed; documentation and generated assets are CC BY 4.0.
+            I made the product decisions, the architecture and the design, and I review and run the result. Most of the code
+            was written with AI coding agents (Claude Code), working from requirements, contracts and decision records that I
+            approve. The scope runs from the 3D asset scripts to the backups:
           </p>
+          <ul>
+            <li>A deterministic simulator: the same seed, day type and commands always give the same run.</li>
+            <li>REST, event and gRPC contracts that change first; the services generate their types from them.</li>
+            <li>A 3D station built by script, so it can be rebuilt and checked against a size budget.</li>
+            <li>An identity service with rotating sessions, rate limits and an audit log that cannot be edited.</li>
+            <li>A hosted stack with rollback, nightly backups and a tested restore.</li>
+          </ul>
+        </CaseSection>
+
+        <CaseSection id="learned" title="What I learned">
+          <ul>
+            <li><strong>One writer keeps views honest.</strong> Because only the simulator computes state, keeping two interfaces in sync became a delivery problem: numbered changes, and a fresh snapshot after any gap.</li>
+            <li><strong>Boring messaging is enough.</strong> RabbitMQ covers events and commands at this volume. I wrote down why Kafka would not help, and what would change that.</li>
+            <li><strong>A cookie domain is a security boundary.</strong> The session cookie reaches every host under its domain, so the project has a subdomain of its own and nothing else lives below it.</li>
+            <li><strong>Going live changes the work.</strong> Least-privilege database and broker accounts, limits behind a proxy, and restores mattered more than new features.</li>
+            <li><strong>Some parts are larger than the need.</strong> For a handful of accounts and one page, a ready identity provider and a git-based CMS would do. I built both to learn how the pieces work, and the READMEs say so.</li>
+          </ul>
         </CaseSection>
 
         <CaseSection id="status" title="Progress">
-          <p>Actively developed. Phase 1 is complete; later phases are planned but parked.</p>
           <table className="tt">
             <caption className="sr-only">Development phases and their state</caption>
             <thead>
@@ -170,27 +230,15 @@ export default function Mrt3dSimPage() {
           </table>
         </CaseSection>
 
-        <CaseSection id="developer" title="Who builds it">
+        <CaseSection id="links" title="Links">
+          <ul>
+            {MRT3D_SIM.apps.map((a) => <li key={a.href}><ExternalLink href={a.href}>{a.name}</ExternalLink></li>)}
+            <li><ExternalLink href={MRT3D_SIM.org}>Source on GitHub</ExternalLink></li>
+          </ul>
           <p>
-            MRT3D Sim is designed and developed by <Link href="/" className="link">{SITE.name}</Link>, known online as{' '}
-            {SITE.handle}, a Software Engineer in {SITE.location}. It explores real-time simulation, interactive 3D
-            visualization, multi-service architecture and railway operations interfaces.
+            Code is MIT-licensed; documentation, screenshots and generated assets are CC BY 4.0. MRT Jakarta names and station
+            names belong to their owners.
           </p>
-          <ul>
-            <li><ExternalLink href={SITE.github}>{SITE.handle} on GitHub</ExternalLink></li>
-            <li><ExternalLink href={SITE.linkedin}>{SITE.name} on LinkedIn</ExternalLink></li>
-            <li><Link href="/#experience" className="link">Experience</Link></li>
-          </ul>
-        </CaseSection>
-
-        <CaseSection id="links" title="Sources">
-          <ul>
-            <li><ExternalLink href={MRT3D_SIM.org}>MRT3D Sim on GitHub</ExternalLink>: project overview and all public repositories</li>
-            <li><ExternalLink href={`${MRT3D_SIM.org}/viewer`}>3D viewer source</ExternalLink></li>
-            <li><ExternalLink href={`${MRT3D_SIM.org}/dashboard`}>Operations dashboard source</ExternalLink></li>
-            <li><ExternalLink href={`${MRT3D_SIM.org}/simulator`}>Simulator source</ExternalLink></li>
-          </ul>
-          <p className="notice">{MRT3D_SIM.disclaimer}</p>
         </CaseSection>
       </CaseStudy>
     </>

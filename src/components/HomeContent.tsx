@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { MRT3D_SIM } from '@/data/mrt3dSim';
 import { SITE } from '@/lib/site';
+import { ContactLink } from './ContactLink';
 
 type WorkRow = {
   period: string;
@@ -11,13 +12,12 @@ type WorkRow = {
   provenance: string;
   stack: string;
   status: string;
-  current?: boolean;
   links?: { label: string; href: string }[];
   footnote?: number;
 };
 
 const FOOTNOTES = [
-  { id: 'note-mrt3d', text: MRT3D_SIM.disclaimer },
+  { id: 'note-mrt3d', text: `${MRT3D_SIM.name}: ${MRT3D_SIM.disclaimer}` },
   { id: 'note-msd', text: 'MRT Station Dashboard is an independent personal project and is not an official product of PT MRT Jakarta (Perseroda). It was built independently of my contract role there.' },
 ];
 
@@ -26,12 +26,15 @@ const WORK: WorkRow[] = [
     period: 'Nov 2026 – now',
     title: MRT3D_SIM.name,
     href: MRT3D_SIM.path,
-    note: 'Browser-based 3D simulation of an MRT Jakarta station with a synchronized operations dashboard, built as a concept/demo.',
+    note: 'Browser-based 3D simulation of an MRT Jakarta station with a synchronized operations dashboard, sign-in service and CMS, built as a concept/demo.',
     footnote: 1,
     provenance: 'Independent',
-    stack: 'Go, Gin, RabbitMQ, PostgreSQL, React Three Fiber',
-    status: 'In development',
-    current: true,
+    stack: 'Go, Rust, RabbitMQ, PostgreSQL, React Three Fiber, Docker',
+    status: 'Live',
+    links: [
+      { label: 'Live site', href: MRT3D_SIM.live },
+      { label: 'Source', href: MRT3D_SIM.org },
+    ],
   },
   {
     period: 'May – Jun 2026',
@@ -50,7 +53,7 @@ const WORK: WorkRow[] = [
     footnote: 2,
     provenance: 'Independent',
     stack: 'React 19, Vite, Express, Prisma, PostgreSQL',
-    status: 'Live',
+    status: 'Source',
   },
   {
     period: 'Apr 2024 – May 2026',
@@ -132,14 +135,14 @@ const EDUCATION = [
 // work = current and previous employment; side = independent and academic projects, verified in public repos.
 // A tool can sit in both columns.
 const SKILLS = [
-  { area: 'Languages', work: 'JavaScript, TypeScript, PHP, SQL', side: 'TypeScript, Go, Python' },
+  { area: 'Languages', work: 'JavaScript, TypeScript, PHP, SQL', side: 'TypeScript, Go, Rust, Python' },
   { area: 'Frontend', work: 'React, Vue.js, Angular, Redux Toolkit, RTK Query, Material UI, Vite, React Hook Form, i18next, Framer Motion, Tailwind CSS', side: 'Next.js, Astro, Vite, Zustand, TanStack Query, React Hook Form' },
-  { area: 'Backend and APIs', work: 'Node.js, Express.js, Strapi (headless CMS), Laravel, REST APIs, Nodemailer, scheduled jobs and background workers', side: 'Go, Gin, Flask, WebSocket, server-sent events, OpenAPI and AsyncAPI contracts' },
+  { area: 'Backend and APIs', work: 'Node.js, Express.js, Strapi (headless CMS), Laravel, REST APIs, Nodemailer, scheduled jobs and background workers', side: 'Go, Gin, Rust (Axum, tonic gRPC, Leptos), Flask, WebSocket, server-sent events, OpenAPI and AsyncAPI contracts' },
   { area: 'Data and messaging', work: 'PostgreSQL, MySQL, Sequelize, RabbitMQ (maintaining existing consumers)', side: 'Prisma ORM, RabbitMQ, event-driven services' },
   { area: '3D, maps and charts', work: '', side: 'Three.js, React Three Fiber, Drei, Blender (scripted assets), Leaflet, Mapbox GL JS, Apache ECharts' },
   { area: 'Mobile', work: 'Ionic Framework', side: '' },
   { area: 'Testing and validation', work: 'Vitest, Testing Library, Supertest, Zod; contributions to Playwright and Lighthouse CI workflows', side: 'Vitest, React Testing Library, Playwright, Supertest, Go testing, Zod, Mock Service Worker' },
-  { area: 'Delivery and tooling', work: 'Git, GitHub, GitLab CI, Docker, Docker Compose, Nginx, ESLint, Prettier, Husky, OpenAPI and Swagger, Postman, Figma', side: 'Docker, Docker Compose, GitHub Actions, Git LFS, Vercel, Fly.io, Supabase' },
+  { area: 'Delivery and tooling', work: 'Git, GitHub, GitLab CI, Docker, Docker Compose, Nginx, ESLint, Prettier, Husky, OpenAPI and Swagger, Postman, Figma', side: 'Docker, Docker Compose, Caddy, GitHub Actions, GHCR, Git LFS, Vercel, Fly.io, Supabase' },
   { area: 'Machine learning', work: '', side: 'TensorFlow, TensorFlow.js, OpenCV (thesis)' },
   { area: 'AI-assisted workflow', work: '', side: 'Claude Code for development, Tripo3D for 3D asset generation' },
 ];
@@ -181,14 +184,14 @@ export function HomeContent() {
         </p>
         <p className="t-lead">
           Software Engineer (contract) at PT MRT Jakarta, working across React frontends, Node.js backends and headless
-          CMS platforms; before that, two years on retail systems at Alturian Group. Currently building{' '}
+          CMS platforms; before that, two years on retail systems at Alturian Group. Outside work I build and run{' '}
           <Link href={MRT3D_SIM.path} className="link" style={{ color: 'var(--ink)' }}>{MRT3D_SIM.name}</Link>, an
           independent 3D station simulation.
         </p>
         <ul className="contact-line" aria-label="Contact">
-          <li><a href="mailto:didapatria3@gmail.com" className="link">didapatria3@gmail.com</a></li>
-          <li><a href={SITE.github} className="link" target="_blank" rel="me noopener noreferrer">GitHub</a></li>
-          <li><a href={SITE.linkedin} className="link" target="_blank" rel="me noopener noreferrer">LinkedIn</a></li>
+          <li><ContactLink to="email" /></li>
+          <li><ContactLink to="github" /></li>
+          <li><ContactLink to="linkedin" /></li>
         </ul>
       </section>
 
@@ -227,7 +230,7 @@ export function HomeContent() {
                 </td>
                 <td data-label="Provenance">{row.provenance}</td>
                 <td data-label="Built with">{row.stack}</td>
-                <td className={`status${row.current ? ' current' : ''}`} data-label="Status">{row.status}</td>
+                <td className="status" data-label="Status">{row.status}</td>
               </tr>
             ))}
           </tbody>

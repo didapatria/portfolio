@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { MRT3D_SIM } from '@/data/mrt3dSim';
 
 export const alt = 'MRT3D Sim — Browser-Based 3D Railway Station Simulation. Personal project by didapatria.';
 export const size = { width: 1200, height: 630 };
@@ -8,8 +9,8 @@ export const contentType = 'image/png';
 export default async function OG() {
   const rows = [
     ['Provenance', 'Independent personal project by didapatria'],
-    ['Status', 'In development · Phase 1 complete'],
-    ['Built with', 'Go · RabbitMQ · WebSocket · React Three Fiber'],
+    ['Status', MRT3D_SIM.status],
+    ['Built with', 'Go · Rust · RabbitMQ · React Three Fiber'],
   ];
   return new ImageResponse(
     (
@@ -20,10 +21,10 @@ export default async function OG() {
           {rows.map(([k, v]) => (
             <div key={k} style={{ display: 'flex', fontSize: 26, padding: '12px 0', borderBottom: '1px solid #d3d3cc' }}>
               <span style={{ width: 220, fontWeight: 700 }}>{k}</span>
-              <span style={{ color: k === 'Status' ? '#b8301c' : '#45453f' }}>{v}</span>
+              <span style={{ color: '#45453f' }}>{v}</span>
             </div>
           ))}
-          <div style={{ display: 'flex', fontSize: 20, color: '#66665f', marginTop: 14 }}>Concept/demo · not an official MRT Jakarta product · all operational data simulated</div>
+          <div style={{ display: 'flex', fontSize: 20, color: '#66665f', marginTop: 14 }}>{MRT3D_SIM.disclaimer}</div>
         </div>
       </div>
     ),
