@@ -185,7 +185,7 @@ Flat. No shadows, no blur, no layered surfaces. Structure comes from rules: a 3p
 
 ## Shapes
 
-Square. The radius ceiling is 2px, used only on the focus outline; boxes such as the notice are 0. The one round form is the route diagram's 17px stop circle (3px ink ring on a 3px ink line), which is a map glyph, not a container shape. Icons are lucide line icons at 14–16px, used only for direction (arrow) and theme (sun/moon).
+Square. The radius ceiling is 2px, used only on the focus outline; boxes such as the notice are 0. The one round form is the route diagram's 17px stop circle (3px ink ring on a 3px ink line), which is a map glyph, not a container shape. Icons are lucide line icons at 14–16px, used only for direction (arrow), theme (sun/moon) and e-mail; the GitHub and LinkedIn glyphs (Simple Icons, Bootstrap Icons) appear only on contact links, 16px, in the text colour.
 
 ## Components
 
@@ -202,7 +202,7 @@ Square. The radius ceiling is 2px, used only on the focus outline; boxes such as
 - **Structure:** a semantic `<table>` with a screen-reader caption, label-style column heads over a 1px ink rule, rows divided by hairlines. First column is the period in the figure style, nowrap, shrink-to-fit.
 - **Row title:** row-title type in ink with a note line beneath in ink-3.
 - **Signature interaction:** when a row's link is hovered or keyboard-focused, the whole row takes the press tint and a signal-red arrow fades in and slides 4px to rest beside the title. 120ms.
-- **Status cell:** plain text. Only the current item is set in signal red, semibold.
+- **Status cell:** plain text.
 
 ### Section Head
 - 3px ink rule, 12px above a title-style h2, optional right-aligned aside in ink-3 14px ("Newest first"). The minor variant uses a 1px rule and an 18px h2.
@@ -222,6 +222,12 @@ Square. The radius ceiling is 2px, used only on the focus outline; boxes such as
 ### Notice (disclaimer)
 - Hairline border, press-tint ground, 14px 16px padding, 15px ink text, capped at the measure, square corners. Carries the mandatory not-an-official-product disclaimers on both MRT case studies.
 
+### Contact link
+- 16px icon, 8px gap, underlined label. The `aria-label` contains the visible label.
+
+### Screenshot
+- Real screenshots only, full measure width, 1px hairline frame, 14px ink-3 caption.
+
 ### Route Diagram
 - A vertical strip map: stops joined by a 3px ink line, each stop a 17px ring (paper fill, ink fill for the terminus). Stop name semibold ink, "via" in ink-3 14px, description in ink-2 15px.
 
@@ -237,7 +243,7 @@ Square. The radius ceiling is 2px, used only on the focus outline; boxes such as
 - **Do** present every project, role, course and degree as a row in a ruled `.tt` timetable: period first in Geist Mono, then what, then provenance/stack/status.
 - **Do** open sections, title blocks and the footer with a 3px ink rule and divide rows with 1px hairlines.
 - **Do** use only the role tokens (`--paper`, `--tint`, `--ink`, `--ink-2`, `--ink-3`, `--hairline`, `--rule`, `--signal`, `--focus`) so both editions work; check every new surface in day (`:root`) and night (`:root.dark`).
-- **Do** keep signal red for "current" (in-development status, current role) and the focus ring only.
+- **Do** keep signal red for "current" (current role) and the focus ring only.
 - **Do** keep hover/focus states in CSS at 120ms (`--dur`), colour and tint only, and make every hover state reachable by keyboard focus.
 - **Do** keep the MRT3D Sim and MRT Station Dashboard disclaimers in a `.notice` on their pages, and the MRT3D Sim disclaimer wherever that project is presented.
 - **Do** state facts plainly in sentence case; let links to repos, deploys and reports carry the evidence.

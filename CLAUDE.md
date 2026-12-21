@@ -10,11 +10,11 @@ npm run build    # production build (runs type-check)
 npm run lint     # ESLint (must pass before commit)
 ```
 
-No test suite — UI-only portfolio.
+No test suite — UI-only portfolio. CI (`.github/workflows/ci.yml`) runs lint and build. Node 24 (`.nvmrc`, `engines`). Decisions: `DECISIONS.md`.
 
 ## Stack
 
-Next.js 16 · App Router · React 19 · Tailwind v4 (preflight only) · TypeScript strict · lucide-react
+Next.js 16 · App Router · React 19 · Tailwind v4 (preflight only) · TypeScript strict · lucide-react (UI icons); GitHub and LinkedIn glyphs inline in `ContactLink`
 
 ## Architecture
 
@@ -27,7 +27,7 @@ Routes: `/` (Work · Experience · Contact anchors), `/mrt` (MRT Station Dashboa
 - Component classes in `src/styles/timetable.css` (`.tt` ruled tables, `.section-head`, `.dl-grid`, `.route`, `.case-*`, `.notice`, `.link`). Hover/focus states are CSS, never `onMouseEnter`.
 - Case studies use `CaseStudy`, `CaseSection`, `RouteDiagram` from `src/components/CaseStudy.tsx`.
 - Do not reintroduce: cards, pills/badges, status LEDs or pulsing dots, count-up stats, skill percentage bars, eyebrow/kicker labels, section numbers, gradients, glow, shadows, radius above 2px, entrance or scroll animation, uppercase tracked mono labels. Geist Mono only for periods and figures.
-- Signal red marks only "current" (in development, current role) and focus.
+- Signal red marks only "current" (current role) and focus.
 
 **Truth** — MRT3D Sim and MRT Station Dashboard are independent projects; both keep their not-official PT MRT Jakarta disclaimers. The owner's PT MRT Jakarta contract role is separate. Facts come from the public repos; never invent metrics.
 

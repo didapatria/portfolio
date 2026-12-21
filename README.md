@@ -6,7 +6,7 @@ Portfolio of Adinda Fadhil Patria (didapatria), designed as a printed timetable 
   <a href="https://didapatria.vercel.app">
     <img src="https://img.shields.io/badge/Live-didapatria.vercel.app-0a1322?logo=vercel&logoColor=white" alt="Live" />
   </a>
-  <img src="https://img.shields.io/badge/version-4.0.0-1d6fe8" />
+  <img src="https://img.shields.io/badge/version-4.2.0-1d6fe8" />
   <img src="https://img.shields.io/badge/Next.js-16-black?logo=next.js&logoColor=white" />
   <img src="https://img.shields.io/badge/Tailwind-v4-06B6D4?logo=tailwindcss&logoColor=white" />
 </p>
@@ -19,7 +19,7 @@ Portfolio of Adinda Fadhil Patria (didapatria), designed as a printed timetable 
 |---|---|
 | `/` | Masthead, Selected work table, Experience, Tools, Education, Certifications; footer holds contact (`#contact`) |
 | `/projects/mrt3d-sim` | MRT3D Sim case study (independent personal project) |
-| `/mrt` | MRT Station Dashboard case study (independent project) |
+| `/mrt` | MRT Station Dashboard case study (independent project; its hosted demo is offline) |
 | `/projects` | 307 redirect → `/#work` |
 | `/sitemap.xml` · `/robots.txt` · `/llms.txt` | Generated from `src/app/sitemap.ts`, `robots.ts`, `llms.txt/route.ts` |
 
@@ -40,6 +40,8 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
+
+Node 24 (`.nvmrc`).
 
 ## Build
 
@@ -62,7 +64,7 @@ cp .env.example .env.local
 
 ## Deploy
 
-Push to `main`; Vercel deploys through the GitHub integration.
+Push to `main`; Vercel deploys through the GitHub integration. GitHub Actions runs lint and build on every push and pull request; Dependabot opens weekly update pull requests.
 
 ## SEO & structured data
 
@@ -82,7 +84,7 @@ Stable entity IDs (same `@id` on every page):
 | Person | `https://didapatria.vercel.app/#person` |
 | WebSite | `https://didapatria.vercel.app/#website` |
 | ProfilePage (home) | `https://didapatria.vercel.app/#profile` |
-| MRT3D Sim (CreativeWork, `hasPart` → 7 `SoftwareSourceCode` repos) | `https://didapatria.vercel.app/projects/mrt3d-sim#project` |
+| MRT3D Sim (CreativeWork, `hasPart` → 9 `SoftwareSourceCode` repos) | `https://didapatria.vercel.app/projects/mrt3d-sim#project` |
 | MRT3D Sim WebPage | `https://didapatria.vercel.app/projects/mrt3d-sim#webpage` |
 | Breadcrumb (Home → MRT3D Sim) | `https://didapatria.vercel.app/projects/mrt3d-sim#breadcrumb` |
 
@@ -104,11 +106,17 @@ Edit `src/data/mrt3dSim.ts` — the home table row, case study, metadata, JSON-L
 - **Status** — `status` and the `creativeWorkStatus` in `MRT3D_SIM_NODES`; phase table is `STATUS` in `src/app/projects/mrt3d-sim/page.tsx`; the home row is in `WORK` in `src/components/HomeContent.tsx`.
 - **Stack / repos** — `stack`, `repos` (each repo becomes a `SoftwareSourceCode` node; keep language and licence accurate).
 - **Description** — `summary`, `cardDescription`, `metaDescription`. Keep the `disclaimer` unchanged.
-- **Public demo URL** — none exists yet (repos say "no deploy, no hosting"). When one does, add it to the `Demo` fact in the case study's title block and to the Sources list.
-- **Screenshots** — only real screenshots; put them in `public/projects/mrt3d-sim/`, render with `next/image` and descriptive `alt`, and add `image` to the CreativeWork node.
+- **Live addresses** — `live` and `apps`.
+- **Screenshots** — only real ones, copied from the mrt3d-sim READMEs to `public/projects/mrt3d-sim/` and shown with `Shot` in the page. No MRT logo or brand colours.
 - **Identity links** — `SITE` in `src/lib/site.ts`.
 
 ## Changelog
+
+### v4.2.0
+- **MRT3D Sim is live**: status, links, nine repositories and a rewritten case study (architecture, accounts, hosting, what I built and learned, screenshots).
+- **Contact links** have icons and accessible names, in the masthead and the footer.
+- **MRT Station Dashboard** no longer links to the offline demo and API; the SSE description matches the code (30-second heartbeat).
+- Next.js 16.5, React 19.3, Node 24; CI and Dependabot added; unused template SVGs removed.
 
 ### v4.1.0
 - **Tools I work with** is a ruled table separating tools used at work from those used in independent and academic projects; adds Go, Gin, RabbitMQ, WebSocket, Three.js, React Three Fiber, Astro and others, each verified against a public repo.

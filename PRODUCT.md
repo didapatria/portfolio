@@ -22,7 +22,7 @@ Success: the visitor leaves thinking "this engineer understands complex systems,
 
 ## Positioning
 
-Credibility comes from verifiable work, not adjectives: an independent full-stack station dashboard with a public repo, live deploy and 127-test E2E report; an independent multi-service simulation project (MRT3D Sim) with public repositories; two years of enterprise retail systems; a current contract role at PT MRT Jakarta.
+Credibility comes from verifiable work, not adjectives: an independent multi-service simulation project (MRT3D Sim), live and with public repositories; an independent full-stack station dashboard with a public repo and 127-test E2E report; two years of enterprise retail systems; a current contract role at PT MRT Jakarta.
 
 ## Operating Context
 
@@ -32,8 +32,8 @@ Credibility comes from verifiable work, not adjectives: an independent full-stac
 ## Capabilities and Constraints
 
 - Three MRT-related things must never be confused: the owner's contract role at PT MRT Jakarta (enterprise and public-facing applications, a multi-application public engagement platform; described only in generic, sanitized terms, JavaScript not TypeScript), MRT Station Dashboard (independent full-stack project, public repo `didapatria/mrt-station-dashboard`), and MRT3D Sim (independent concept/demo). Neither project is an official PT MRT Jakarta product, and each says so.
-- MRT3D Sim disclaimer is mandatory wherever the project is presented: "MRT3D Sim is an independent personal concept/demo project and is not an official product of PT MRT Jakarta (Perseroda). All operational data is simulated."
-- MRT3D Sim facts come only from public READMEs in https://github.com/mrt3d-sim. It has no public hosted demo and no published screenshots.
+- MRT3D Sim disclaimer is mandatory wherever the project is presented: "Concept/demo — not an official MRT Jakarta product. All operational data is simulated." No MRT logo or brand colours anywhere.
+- MRT3D Sim facts come only from public READMEs in https://github.com/mrt3d-sim. It is live at https://mrt3d.didapatria.com; screenshots come from those READMEs (CC BY 4.0). Hosting facts were checked against the project's own docs.
 - Professional positioning shown on the site is "Full-stack Software Engineer" (`SITE.role`); current job title is "Software Engineer (Contract)". Do not change either without the owner.
 
 ## Brand Commitments
@@ -46,8 +46,8 @@ Credibility comes from verifiable work, not adjectives: an independent full-stac
 
 - Work history, education, certifications and project facts in `src/components/HomeContent.tsx`.
 - MRT3D Sim facts in `src/data/mrt3dSim.ts`.
-- MRT Station Dashboard: live dashboard, API docs, E2E report and repo links (in `src/app/mrt/page.tsx`); facts verified against the repo README.
-- Absent and not to be fabricated: portrait photo, app screenshots for MRT3D Sim, testimonials, metrics beyond those already stated.
+- MRT Station Dashboard: E2E report and repo links; the hosted demo is offline (in `src/app/mrt/page.tsx`); facts verified against the repo README.
+- Absent and not to be fabricated: portrait photo, testimonials, metrics beyond those already stated.
 
 ## Product Principles
 

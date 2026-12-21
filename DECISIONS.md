@@ -1,0 +1,15 @@
+# Decisions
+
+Newest first. Facts about the code live in `README.md`; this file says why.
+
+| Date | Decision | Why |
+|---|---|---|
+| 2026-12-22 | This repo is the live site. `didapatria/didapatria` is only the GitHub profile README. | Every Vercel production deployment comes from this repo's `main`. |
+| 2026-12-22 | Stay on Vercel. | The site is static, the plan is free and pushes deploy by themselves. The MRT3D server would add work and risk for no gain. |
+| 2026-12-22 | The canonical domain changes in a separate pull request, merged only after `https://didapatria.com` answers. | Merging earlier would point search engines and link previews at a domain that does not resolve. |
+| 2026-12-22 | Node 24 in `engines`, `.nvmrc` and CI. | Current LTS line, and the same version in all three places. |
+| 2026-12-22 | Keep TypeScript 5 and ESLint 9. | The newer majors bring nothing this site needs. Dependabot proposes them as separate pull requests. |
+| 2026-12-22 | MRT3D Sim shows as "Live", in plain text. | Signal red now marks only the current job, so two live projects look the same. |
+| 2026-12-22 | The case study says that most MRT3D Sim code was written with AI coding agents. | The project's public READMEs say so; the portfolio must not claim otherwise. |
+| 2026-12-22 | Contact icons: lucide (ISC), Simple Icons (CC0) for GitHub, Bootstrap Icons (MIT) for LinkedIn. | lucide has no brand icons. Two inline paths are smaller than another package. |
+| 2026-12-22 | MRT Station Dashboard shows as "Source", without links to its demo or API. | The API host does not answer, so nobody can sign in to the demo. |
