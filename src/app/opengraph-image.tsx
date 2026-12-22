@@ -16,7 +16,7 @@ export default async function OG() {
         </div>
         <div style={{ display: 'flex', borderTop: '6px solid #141414', marginTop: 44, paddingTop: 18, fontSize: 24, color: '#45453f', justifyContent: 'space-between' }}>
           <span>Selected work · Experience · Case studies</span>
-          <span style={{ color: '#141414', fontWeight: 600 }}>didapatria.vercel.app</span>
+          <span style={{ color: '#141414', fontWeight: 600 }}>didapatria.com</span>
         </div>
       </div>
     ),

@@ -3,15 +3,15 @@
 Portfolio of Adinda Fadhil Patria (didapatria), designed as a printed timetable of work: ruled tables, Geist, paper-and-ink day and night editions. See `DESIGN.md` and `PRODUCT.md`.
 
 <p>
-  <a href="https://didapatria.vercel.app">
-    <img src="https://img.shields.io/badge/Live-didapatria.vercel.app-0a1322?logo=vercel&logoColor=white" alt="Live" />
+  <a href="https://didapatria.com">
+    <img src="https://img.shields.io/badge/Live-didapatria.com-0a1322?logo=vercel&logoColor=white" alt="Live" />
   </a>
   <img src="https://img.shields.io/badge/version-4.2.0-1d6fe8" />
   <img src="https://img.shields.io/badge/Next.js-16-black?logo=next.js&logoColor=white" />
   <img src="https://img.shields.io/badge/Tailwind-v4-06B6D4?logo=tailwindcss&logoColor=white" />
 </p>
 
-**Live:** https://didapatria.vercel.app
+**Live:** https://didapatria.com
 
 ## Routes
 
@@ -66,6 +66,8 @@ cp .env.example .env.local
 
 Push to `main`; Vercel deploys through the GitHub integration. GitHub Actions runs lint and build on every push and pull request; Dependabot opens weekly update pull requests.
 
+The domain is `didapatria.com`, with DNS at Cloudflare: see `docs/DOMAIN.md`.
+
 ## SEO & structured data
 
 | What | Where |
@@ -81,21 +83,21 @@ Stable entity IDs (same `@id` on every page):
 
 | Entity | `@id` |
 |---|---|
-| Person | `https://didapatria.vercel.app/#person` |
-| WebSite | `https://didapatria.vercel.app/#website` |
-| ProfilePage (home) | `https://didapatria.vercel.app/#profile` |
-| MRT3D Sim (CreativeWork, `hasPart` → 9 `SoftwareSourceCode` repos) | `https://didapatria.vercel.app/projects/mrt3d-sim#project` |
-| MRT3D Sim WebPage | `https://didapatria.vercel.app/projects/mrt3d-sim#webpage` |
-| Breadcrumb (Home → MRT3D Sim) | `https://didapatria.vercel.app/projects/mrt3d-sim#breadcrumb` |
+| Person | `https://didapatria.com/#person` |
+| WebSite | `https://didapatria.com/#website` |
+| ProfilePage (home) | `https://didapatria.com/#profile` |
+| MRT3D Sim (CreativeWork, `hasPart` → 9 `SoftwareSourceCode` repos) | `https://didapatria.com/projects/mrt3d-sim#project` |
+| MRT3D Sim WebPage | `https://didapatria.com/projects/mrt3d-sim#webpage` |
+| Breadcrumb (Home → MRT3D Sim) | `https://didapatria.com/projects/mrt3d-sim#breadcrumb` |
 
 The project links to the Person through `creator` / `author`, never `sameAs`. The sitemap has no `lastmod` on purpose (no reliable per-page date).
 
 ### Google Search Console
 
-1. Search Console → Add property → URL prefix `https://didapatria.vercel.app/` → HTML tag method; copy only the `content` value.
+1. Search Console → Add property → URL prefix `https://didapatria.com/` → HTML tag method; copy only the `content` value.
 2. Vercel → Environment Variables → `GOOGLE_SITE_VERIFICATION=<token>` (Production) → redeploy → Verify.
-3. Sitemaps → submit `https://didapatria.vercel.app/sitemap.xml`.
-4. URL Inspection → `https://didapatria.vercel.app/` and `https://didapatria.vercel.app/projects/mrt3d-sim` → Request indexing.
+3. Sitemaps → submit `https://didapatria.com/sitemap.xml`.
+4. URL Inspection → `https://didapatria.com/` and `https://didapatria.com/projects/mrt3d-sim` → Request indexing.
 
 Check structured data with https://validator.schema.org (Schema.org validity) and https://search.google.com/test/rich-results (Google rich-result eligibility — a valid entity is not automatically eligible).
 
