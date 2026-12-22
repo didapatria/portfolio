@@ -26,7 +26,7 @@ export function Footer() {
             <h2>Case studies</h2>
             <ul>
               <li><Link href={MRT3D_SIM.path} className="link">{MRT3D_SIM.name}</Link></li>
-              <li><Link href="/mrt" className="link">MRT Station Dashboard</Link></li>
+              <li><Link href="/projects/mrt-station-dashboard" className="link">MRT Station Dashboard</Link></li>
             </ul>
           </div>
         </div>

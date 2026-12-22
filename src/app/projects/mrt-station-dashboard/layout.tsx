@@ -7,8 +7,8 @@ const DESCRIPTION = 'Case study of MRT Station Dashboard, an independent full-st
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: '/mrt' },
-  openGraph: { ...BASE_OPEN_GRAPH, title: TITLE, description: DESCRIPTION, url: '/mrt', type: 'article', images: '/opengraph-image' },
+  alternates: { canonical: '/projects/mrt-station-dashboard' },
+  openGraph: { ...BASE_OPEN_GRAPH, title: TITLE, description: DESCRIPTION, url: '/projects/mrt-station-dashboard', type: 'article', images: '/opengraph-image' },
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: '/twitter-image' },
 };
 

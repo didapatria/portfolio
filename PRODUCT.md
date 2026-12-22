@@ -26,7 +26,7 @@ Credibility comes from verifiable work, not adjectives: an independent multi-ser
 
 ## Operating Context
 
-- Routes: `/` (Work · Experience anchors), `/mrt` (MRT Station Dashboard case study, independent project), `/projects/mrt3d-sim` (independent personal project).
+- Routes: `/` (Work · Experience anchors), `/projects/mrt-station-dashboard` (MRT Station Dashboard case study, independent project), `/projects/mrt3d-sim` (independent personal project).
 - Search engines and AI answer engines read the same pages; content must be visible, crawlable and match the JSON-LD (see README → SEO & structured data).
 
 ## Capabilities and Constraints
@@ -46,7 +46,7 @@ Credibility comes from verifiable work, not adjectives: an independent multi-ser
 
 - Work history, education, certifications and project facts in `src/components/HomeContent.tsx`.
 - MRT3D Sim facts in `src/data/mrt3dSim.ts`.
-- MRT Station Dashboard: E2E report and repo links; the hosted demo is offline (in `src/app/mrt/page.tsx`); facts verified against the repo README.
+- MRT Station Dashboard: repo links only until it is hosted (in `src/app/projects/mrt-station-dashboard/page.tsx`); facts verified against the repo README.
 - Absent and not to be fabricated: portrait photo, testimonials, metrics beyond those already stated.
 
 ## Product Principles

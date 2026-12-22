@@ -7,6 +7,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: absoluteUrl('/'), priority: 1 },
     { url: MRT3D_SIM.url, priority: 0.8 },
-    { url: absoluteUrl('/mrt'), priority: 0.8 },
+    { url: absoluteUrl('/projects/mrt-station-dashboard'), priority: 0.8 },
   ];
 }

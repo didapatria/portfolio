@@ -48,14 +48,14 @@ export default function MrtPage() {
       facts={[
         { label: 'Provenance', value: <>Independent personal project by <Link href="/" className="link">{SITE.name}</Link> ({SITE.handle})</> },
         { label: 'Period', value: <span className="t-figure">Apr – May 2026</span> },
-        { label: 'Status', value: <>Source and test report; the hosted demo is offline · <span className="t-figure">v2.18.0</span></> },
+        { label: 'Status', value: <>Source · <span className="t-figure">v2.18.0</span></> },
         { label: 'Built with', value: 'React 19, TypeScript, Vite, Tailwind CSS, shadcn/ui, Zustand, TanStack Query, Leaflet, Express, Prisma, PostgreSQL, Playwright, Docker' },
         {
           label: 'Links',
           value: (
             <>
-              <ExternalLink href="https://didapatria.github.io/mrt-station-dashboard">E2E report</ExternalLink> ·{' '}
-              <ExternalLink href={REPO}>Source</ExternalLink>
+              <ExternalLink href={REPO}>Source</ExternalLink> ·{' '}
+              <ExternalLink href={`${REPO}/tree/main/e2e`}>E2E tests</ExternalLink>
             </>
           ),
         },
@@ -107,8 +107,8 @@ export default function MrtPage() {
         </p>
         <p>
           End-to-end tests were chosen over unit tests for most of this domain because the behaviour that matters is a
-          sequence of interactions across pages and real API responses. The suite runs on every push in GitHub Actions and
-          its HTML report is published to <ExternalLink href="https://didapatria.github.io/mrt-station-dashboard">GitHub Pages</ExternalLink>.
+          sequence of interactions across pages and real API responses. The suite runs on every push in{' '}
+          <ExternalLink href={`${REPO}/actions/workflows/ci.yml`}>GitHub Actions</ExternalLink>.
         </p>
       </CaseSection>
     </CaseStudy>
