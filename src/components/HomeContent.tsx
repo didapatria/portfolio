@@ -184,7 +184,7 @@ export function HomeContent() {
       <section className="masthead" aria-labelledby="name">
         <h1 id="name" className="t-display">Adinda Fadhil Patria</h1>
         <p className="masthead-role">
-          {SITE.role} in Central Jakarta, known online as <strong>{SITE.handle}</strong>.
+          {SITE.role} in Central{'\u00A0'}Jakarta, known online as <strong>{SITE.handle}</strong>.
         </p>
         <p className="t-lead">
           Software Engineer (contract) at PT MRT Jakarta, working across React frontends, Node.js backends and headless
