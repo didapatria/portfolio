@@ -46,7 +46,7 @@ Credibility comes from verifiable work, not adjectives: an independent multi-ser
 
 - Work history, education, certifications and project facts in `src/components/HomeContent.tsx`.
 - MRT3D Sim facts in `src/data/mrt3dSim.ts`.
-- MRT Station Dashboard: repo links only until it is hosted (in `src/app/projects/mrt-station-dashboard/page.tsx`); facts verified against the repo README.
+- MRT Station Dashboard: live as a read-only demo at https://mrt-dashboard.didapatria.com (facts in `src/app/projects/mrt-station-dashboard/page.tsx`); facts verified against the repo README.
 - Absent and not to be fabricated: portrait photo, testimonials, metrics beyond those already stated.
 
 ## Product Principles
