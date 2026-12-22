@@ -18,7 +18,7 @@ type WorkRow = {
 
 const FOOTNOTES = [
   { id: 'note-mrt3d', text: `${MRT3D_SIM.name}: ${MRT3D_SIM.disclaimer}` },
-  { id: 'note-msd', text: 'MRT Station Dashboard is an independent personal project and is not an official product of PT MRT Jakarta (Perseroda). It was built independently of my contract role there.' },
+  { id: 'note-msd', text: 'MRT Station Dashboard: Concept/demo — not an official MRT Jakarta product. All operational data is simulated. An independent personal project, built independently of my contract role at PT MRT Jakarta (Perseroda).' },
 ];
 
 const WORK: WorkRow[] = [
@@ -53,7 +53,11 @@ const WORK: WorkRow[] = [
     footnote: 2,
     provenance: 'Independent',
     stack: 'React 19, Vite, Express, Prisma, PostgreSQL',
-    status: 'Source',
+    status: 'Live',
+    links: [
+      { label: 'Live demo', href: 'https://mrt-dashboard.didapatria.com' },
+      { label: 'Source', href: 'https://github.com/didapatria/mrt-station-dashboard' },
+    ],
   },
   {
     period: 'Apr 2024 – May 2026',

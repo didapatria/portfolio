@@ -2,6 +2,7 @@ import { CaseStudy, CaseSection, RouteDiagram, ExternalLink } from '@/components
 import Link from 'next/link';
 import { SITE } from '@/lib/site';
 
+const LIVE = 'https://mrt-dashboard.didapatria.com';
 const REPO = 'https://github.com/didapatria/mrt-station-dashboard';
 
 const TOC = [
@@ -48,7 +49,8 @@ export default function MrtPage() {
       facts={[
         { label: 'Provenance', value: <>Independent personal project by <Link href="/" className="link">{SITE.name}</Link> ({SITE.handle})</> },
         { label: 'Period', value: <span className="t-figure">Apr – May 2026</span> },
-        { label: 'Status', value: <>Source · <span className="t-figure">v2.18.0</span></> },
+        { label: 'Live', value: <><ExternalLink href={LIVE}>mrt-dashboard.didapatria.com</ExternalLink> · read-only demo, no sign-up</> },
+        { label: 'Status', value: <>Live · <span className="t-figure">v2.18.0</span></> },
         { label: 'Built with', value: 'React 19, TypeScript, Vite, Tailwind CSS, shadcn/ui, Zustand, TanStack Query, Leaflet, Express, Prisma, PostgreSQL, Playwright, Docker' },
         {
           label: 'Links',
@@ -77,8 +79,8 @@ export default function MrtPage() {
       <CaseSection id="architecture" title="Architecture">
         <RouteDiagram label="Request path from browser to database" stops={ROUTE} />
         <p className="route-note">
-          Updates travel back over SSE from the API to every open dashboard. Docker for local development; GitHub Actions
-          runs typecheck, unit and E2E tests.
+          Updates travel back over SSE from the API to every open dashboard. The hosted demo is one Docker container that
+          serves both the app and the API; GitHub Actions runs typecheck, unit and E2E tests.
         </p>
       </CaseSection>
 
