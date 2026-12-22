@@ -19,7 +19,7 @@ Portfolio of Adinda Fadhil Patria (didapatria), designed as a printed timetable 
 |---|---|
 | `/` | Masthead, Selected work table, Experience, Tools, Education, Certifications; footer holds contact (`#contact`) |
 | `/projects/mrt3d-sim` | MRT3D Sim case study (independent personal project) |
-| `/mrt` | MRT Station Dashboard case study (independent project; its hosted demo is offline) |
+| `/projects/mrt-station-dashboard` | MRT Station Dashboard case study (independent project); `/mrt` redirects here |
 | `/projects` | 307 redirect → `/#work` |
 | `/sitemap.xml` · `/robots.txt` · `/llms.txt` | Generated from `src/app/sitemap.ts`, `robots.ts`, `llms.txt/route.ts` |
 

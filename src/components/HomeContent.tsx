@@ -48,7 +48,7 @@ const WORK: WorkRow[] = [
   {
     period: 'Apr – May 2026',
     title: 'MRT Station Dashboard',
-    href: '/mrt',
+    href: '/projects/mrt-station-dashboard',
     note: 'Full-stack station operations dashboard: 15 pages, incident lifecycle over SSE, RBAC, 127 Playwright E2E tests.',
     footnote: 2,
     provenance: 'Independent',

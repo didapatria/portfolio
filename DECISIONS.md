@@ -4,6 +4,7 @@ Newest first. Facts about the code live in `README.md`; this file says why.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-22 | The dashboard case study moved from `/mrt` to `/projects/mrt-station-dashboard`; `/mrt` redirects (308). No links to its old Vercel demo or GitHub Pages report. | One place for projects, and those two pages show the old branding. Undo: move the folder back and drop the redirect. |
 | 2026-12-22 | `https://didapatria.com` is the canonical address; `www` and `didapatria.vercel.app` redirect to it (308). Steps: `docs/DOMAIN.md`. | One address of the owner's own. Vercel prefers `www` as the main name, but the apex is the owner's choice and works on its anycast address. |
 | 2026-12-22 | This repo is the live site. `didapatria/didapatria` is only the GitHub profile README. | Every Vercel production deployment comes from this repo's `main`. |
 | 2026-12-22 | Stay on Vercel. | The site is static, the plan is free and pushes deploy by themselves. The MRT3D server would add work and risk for no gain. |

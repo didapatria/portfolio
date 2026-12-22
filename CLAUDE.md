@@ -18,7 +18,7 @@ Next.js 16 · App Router · React 19 · Tailwind v4 (preflight only) · TypeScri
 
 ## Architecture
 
-Routes: `/` (Work · Experience · Contact anchors), `/mrt` (MRT Station Dashboard case study, independent project), `/projects/mrt3d-sim` (MRT3D Sim, independent project). Everything is a server component except `ThemeToggle`.
+Routes: `/` (Work · Experience · Contact anchors), `/projects/mrt-station-dashboard` (MRT Station Dashboard case study, independent project), `/projects/mrt3d-sim` (MRT3D Sim, independent project). Everything is a server component except `ThemeToggle`.
 
 **SEO** — domain and identity live only in `src/lib/site.ts`; MRT3D Sim facts live only in `src/data/mrt3dSim.ts` (table row, page, metadata, JSON-LD, `/llms.txt`). Page-level `openGraph` replaces the root one, so spread `BASE_OPEN_GRAPH`. JSON-LD via `JsonLd` in server components only. Entity `@id`s are stable; do not rename them. Details: README → SEO & structured data.
 

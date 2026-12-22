@@ -14,7 +14,7 @@ Currently Software Engineer (Contract) at PT MRT Jakarta, building and maintaini
 
 - [Portfolio home](${absoluteUrl('/')}): experience, skills and projects
 - [${MRT3D_SIM.name}](${MRT3D_SIM.url}): ${MRT3D_SIM.subtitle}
-- [MRT Station Dashboard case study](${absoluteUrl('/mrt')}): independent full-stack station operations dashboard (not an official PT MRT Jakarta product)
+- [MRT Station Dashboard case study](${absoluteUrl('/projects/mrt-station-dashboard')}): independent full-stack station operations dashboard (not an official PT MRT Jakarta product)
 
 ## Profiles
 
